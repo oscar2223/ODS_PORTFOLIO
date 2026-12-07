@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/oscar-tete.webp">
-  <link rel="preload" as="image" href="images/casque-redbull.webp">
+  <link rel="preload" as="image" href="images/oscar-portrait.jpg">
+  <link rel="preload" as="image" href="images/helmet-redbull.webp">
 
   <script>
     /* thème + intro : exécuté avant le premier rendu pour éviter tout flash */
@@ -295,7 +295,7 @@
           </div>
         </div>
       </div>
-      <noscript><img src="images/oscar-portrait.jpeg" alt="Portrait d'Oscar Da Silva" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,70vw);z-index:1"></noscript>
+      <noscript><img src="images/oscar-portrait.jpg" alt="Portrait d'Oscar Da Silva" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,70vw);z-index:1"></noscript>
     </section>
 
     <div class="marquee" aria-hidden="true">
@@ -702,7 +702,7 @@
     });
 
     const loadImg = s => new Promise((ok, ko) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => ko(new Error(s)); im.src = s; });
-    const imgs = Promise.all([loadImg('images/oscar-tete.webp'), loadImg('images/casque-redbull.webp')]);
+    const imgs = Promise.all([loadImg('images/oscar-portrait.jpg'), loadImg('images/helmet-redbull.webp')]);
     const topoEngine = Topo($('#topo'));
     setTimeout(() => r.classList.add('go'), 6500);   // filet de sécurité : le texte s'affiche toujours
 
