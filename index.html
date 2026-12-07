@@ -1,432 +1,329 @@
-<!doctype html>
-<html lang="fr" data-theme="dark">
+<!doctype html> 
+<html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio d'Oscar Da Silva, étudiant BUT 3 MMI parcours Développement : front-end, WordPress, PrestaShop, full-stack."><meta property="og:title" content="Oscar Da Silva — Développeur web"><meta property="og:type" content="website"><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Accueil — ODS</title>
-  <meta name="description" content="Portfolio d'Oscar Da Silva, étudiant BUT 3 MMI parcours Développement : front-end, WordPress, PrestaShop, full-stack.">
-  <meta property="og:title" content="Oscar Da Silva — Développeur web">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#ecece8">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/oscar-portrait.jpeg">
-  <link rel="preload" as="image" href="images/helmet-redbull.webp">
-
-  <script>
-    /* thème + intro : exécuté avant le premier rendu pour éviter tout flash */
-    (function () {
-      var r = document.documentElement;
-      r.classList.add('js');
-      try { var t = localStorage.getItem('ods-theme'); if (t) r.dataset.theme = t; } catch (e) {}
-      var rm = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
-      try { seen = sessionStorage.getItem('ods-intro') === '1'; } catch (e) {}
-      if (!rm && !seen && !location.hash) {
-        r.classList.add('intro');
-        setTimeout(function () { r.classList.remove('intro'); }, 7000);
-      }
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
-    :root{
-      --rb-red:#e0123c; --rb-navy:#0c1646; --rb-yellow:#ffc906;
-      --stage:#ecece8; --stage-2:#e1e2dc; --ink:#0e1432; --ink-2:rgba(14,20,50,.74);
-      --bg:#080808; --fg:#eaeaea; --muted:#a3a3ae; --card:#111114; --line:rgba(255,255,255,.12); --glass:rgba(8,8,8,.8);
-      --ac:#6d5efc; --ac2:#9a93ff;
-      --f-ui:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
-      --f-serif:'Playfair Display',Georgia,'Times New Roman',serif;
-      --f-body:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+    :root {
+      --bg-color: #080808;
+      --text-color: #eaeaea;
+      --accent-color: #8c8c8c;
+      --font-serif: 'Playfair Display', serif;
+      --font-body: 'Cormorant Garamond', serif;
+      --font-ui: 'Manrope', sans-serif;
     }
-    html[data-theme=light]{ --bg:#f3f3ef; --fg:#0e1432; --muted:#575a6e; --card:#ffffff; --line:rgba(14,20,50,.14); --glass:rgba(243,243,239,.86); }
 
-    *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
-    html{scroll-behavior:smooth;scroll-padding-top:70px}
-    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow-x:hidden}
-    body{transition:background .35s,color .35s}
-    img{display:block;max-width:100%;height:auto}
-    a{color:inherit;text-decoration:none}
-    ::selection{background:var(--rb-red);color:#fff}
-    :focus-visible{outline:2px solid var(--rb-red);outline-offset:3px}
-
-    /* ---------- départ F1 (intro, une fois par session) ---------- */
-    #lights{position:fixed;inset:0;z-index:3000;display:none;flex-direction:column;align-items:center;justify-content:center;background:var(--rb-navy);cursor:pointer;transition:transform .85s cubic-bezier(.77,0,.18,1)}
-    html.intro #lights{display:flex}
-    #lights.go{transform:translateY(-101%)}
-    .lt{display:flex;gap:clamp(10px,2.4vw,26px);padding:clamp(14px,2.4vw,24px);background:#06091f;border:1px solid rgba(255,255,255,.1);border-radius:18px}
-    .lt i{display:flex;flex-direction:column;gap:clamp(8px,1.6vw,16px)}
-    .lt i::before,.lt i::after{content:'';width:clamp(26px,5.4vw,58px);aspect-ratio:1;border-radius:50%;background:#191c33;box-shadow:inset 0 0 0 3px rgba(255,255,255,.06);transition:background .08s,box-shadow .08s}
-    .lt i.on::before,.lt i.on::after{background:#ff2146;box-shadow:0 0 28px 6px rgba(255,33,70,.65),inset 0 0 0 3px rgba(255,255,255,.35)}
-    #lights p{margin:34px 0 0;font:500 11px var(--f-ui);letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-
-    /* ---------- chrome ---------- */
-    #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--rb-red);z-index:700}
-    #totop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);color:var(--fg);cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:600;font:600 16px var(--f-ui)}
-    #totop.show{opacity:1;pointer-events:auto}
-    #totop:hover{background:var(--rb-red);border-color:var(--rb-red);color:#fff}
-
-    .ods-header{position:fixed;inset:0 0 auto 0;z-index:600;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 4vw;color:var(--hf,var(--ink));background:var(--hb,transparent);border-bottom:1px solid var(--hl,transparent);transition:background .35s,color .35s,border-color .35s}
-    body.scrolled .ods-header{--hb:rgba(236,236,232,.8);--hl:rgba(14,20,50,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-    body.past .ods-header{--hf:var(--fg);--hb:var(--glass);--hl:var(--line)}
-    .ods-logo{font:800 20px var(--f-ui);letter-spacing:.02em}
-    .ods-logo b{color:var(--rb-red)}
-    .ods-nav{display:flex;gap:clamp(14px,1.9vw,28px);align-items:center}
-    .ods-nav a,.ods-nav button{font:500 12.5px var(--f-ui);text-transform:uppercase;letter-spacing:.1em;color:inherit;opacity:.72;background:none;border:0;border-bottom:1px solid transparent;cursor:pointer;padding:4px 0;transition:.25s}
-    .ods-nav a:hover,.ods-nav button:hover,.ods-nav a.on{opacity:1;border-bottom-color:var(--rb-red)}
-    .ods-nav .nav-cv{background:var(--rb-red);color:#fff;opacity:1;border:0;border-radius:999px;padding:10px 16px;font-weight:700;letter-spacing:.08em}
-    .ods-nav .nav-cv:hover{background:var(--ink);color:#fff;transform:translateY(-1px)}
-    html[data-theme=dark] body.past .ods-nav .nav-cv:hover{background:#fff;color:#080808}
-    .ods-burger{display:none;background:none;border:0;color:inherit;cursor:pointer;font-size:24px;line-height:1;padding:6px}
-
-    /* ---------- boutons ---------- */
-    .cta{display:inline-flex;align-items:center;gap:10px;font:700 11.5px/1 var(--f-ui);text-transform:uppercase;letter-spacing:.13em;padding:15px 22px;border:1px solid currentColor;border-radius:999px;color:var(--c,var(--fg));background:transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
-    .cta:hover{background:var(--rb-red);border-color:var(--rb-red);color:#fff;transform:translateY(-2px)}
-    .cta.solid{background:var(--rb-red);border-color:var(--rb-red);color:#fff}
-    .cta.solid:hover{background:var(--ink);border-color:var(--ink)}
-    .hero .cta{--c:var(--ink)}
-    .hero .cta.solid{--c:#fff}
-
-    /* ---------- HERO ---------- */
-    .hero{position:relative;min-height:max(100svh,680px);overflow:hidden;color:var(--ink);isolation:isolate;touch-action:pan-y;
-      background:radial-gradient(110% 80% at 50% 38%,#f6f6f2 0%,var(--stage) 55%,var(--stage-2) 100%)}
-    .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-    #topo{z-index:0}
-    #stage{z-index:1}
-    .hero.nostage #stage{display:none}
-    .hero-ui{position:relative;z-index:2;min-height:max(100svh,680px);display:grid;grid-template-columns:1fr minmax(0,36vw) 1fr;grid-template-rows:auto 1fr auto;column-gap:2vw;padding:92px 4vw 38px;pointer-events:none;
-      opacity:calc(1 - var(--sp,0)*1.35);transform:translateY(calc(var(--sp,0)*-46px))}
-    .hero-ui a,.hero-ui button{pointer-events:auto}
-    .hl-top{grid-column:1;grid-row:1}
-    .hl-bottom{grid-column:1;grid-row:3;align-self:end}
-    .hc{grid-column:2;grid-row:1/4}
-    .hr-top{grid-column:3;grid-row:1;justify-self:end;text-align:right}
-    .hr-bottom{grid-column:3;grid-row:3;justify-self:end;align-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:18px;text-align:right}
-
-    .dispo{display:inline-flex;align-items:center;gap:8px;font:500 12px/1.35 var(--f-ui);margin:0;padding:8px 14px;border:1px solid rgba(14,20,50,.2);border-radius:99px;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-    .dispo i{flex:none;width:8px;height:8px;border-radius:50%;background:#16c172;box-shadow:0 0 0 0 rgba(22,193,114,.55);animation:pulse 2s infinite}
-    .dispo b{font-weight:800;color:var(--rb-red);background:rgba(224,18,60,.1);border-radius:99px;padding:3px 8px;white-space:nowrap}
-    .dispo b:empty{display:none}
-    @keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
-
-    .hero h1{font:400 clamp(54px,6.3vw,118px)/.92 var(--f-serif);letter-spacing:-.02em;margin:22px 0 20px;color:var(--ink)}
-    .hero h1 .ln{display:block;overflow:hidden;padding:.04em .1em .1em 0;margin-right:-.1em}
-    .hero h1 .ln.it{font-style:italic;color:var(--rb-red);padding-left:.02em}
-    .hero h1 .ch{display:inline-block}
-    html.js:not(.go) .hero h1 .ch{transform:translateY(112%)}
-    html.js .hero h1 .ch{transition:transform .95s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*42ms + 120ms)}
-    html.js.go .hero h1 .ch{transform:none}
-
-    .typewriter{font:600 clamp(12.5px,1.15vw,16px)/1.5 var(--f-ui);letter-spacing:.15em;text-transform:uppercase;margin:0;color:var(--ink-2)}
-    #typing-text{font-weight:800;color:var(--ink);border-right:2px solid var(--rb-red);padding-right:3px;animation:caret 1s steps(1) infinite}
-    @keyframes caret{50%{border-color:transparent}}
-
-    .lead{font:500 clamp(17px,1.38vw,21px)/1.42 var(--f-body);max-width:390px;margin:0 0 24px;color:var(--ink-2)}
-    .ctas{display:flex;flex-wrap:wrap;gap:10px;max-width:440px}
-
-    .spec{list-style:none;margin:0;padding:0;font:600 12px var(--f-ui);letter-spacing:.14em;text-transform:uppercase}
-    .spec li{display:flex;justify-content:flex-end;gap:14px;padding:11px 0;border-bottom:1px solid rgba(14,20,50,.16);min-width:210px;transition:padding .3s,color .3s}
-    .spec li:first-child{border-top:1px solid rgba(14,20,50,.16)}
-    .spec li span{color:var(--rb-red)}
-    .spec li:hover{color:var(--rb-red);padding-right:8px}
-    .contact{font:600 13px/1.7 var(--f-ui);letter-spacing:.06em}
-    .contact a{display:block;color:var(--ink);opacity:.85;transition:.25s}
-    .contact a:hover{color:var(--rb-red);opacity:1}
-    .helmet-btn{display:inline-flex;align-items:center;gap:10px;font:700 11.5px/1 var(--f-ui);text-transform:uppercase;letter-spacing:.13em;padding:13px 18px;border-radius:999px;border:1px solid var(--rb-navy);background:var(--rb-navy);color:#fff;cursor:pointer;transition:.25s}
-    .helmet-btn:hover{background:var(--rb-red);border-color:var(--rb-red)}
-    .helmet-btn svg{width:16px;height:16px}
-
-    /* entrée en cascade des éléments du hero */
-    html.js .rv{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n,0)*110ms + 350ms)}
-    html.js:not(.go) .rv{opacity:0;transform:translateY(22px)}
-
-    /* ---------- bandeau défilant ---------- */
-    .marquee{position:relative;z-index:3;background:var(--rb-navy);color:#fff;overflow:hidden;border-block:3px solid var(--rb-red)}
-    .mq-track{display:flex;width:max-content;animation:mq 42s linear infinite}
-    .marquee:hover .mq-track{animation-play-state:paused}
-    .mq-group{display:flex}
-    .mq-group span{font:800 clamp(26px,3.6vw,54px)/1 var(--f-ui);text-transform:uppercase;letter-spacing:-.01em;padding:22px 0;white-space:nowrap}
-    .mq-group span::after{content:'';display:inline-block;width:.3em;height:.3em;background:var(--rb-yellow);border-radius:50%;margin:0 .85em;vertical-align:.16em}
-    .mq-group span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #fff}
-    @keyframes mq{to{transform:translateX(-50%)}}
-
-    /* ---------- sections ---------- */
-    .sec{max-width:1240px;margin:0 auto;padding:110px 4vw 80px;border-top:1px solid var(--line)}
-    .marquee + .sec{border-top:0}
-    .eyebrow{font:700 12px var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--rb-red);margin:0 0 18px;display:flex;align-items:center;gap:14px}
-    .eyebrow::after{content:'';width:48px;height:1px;background:currentColor;opacity:.6}
-    .sec h2{font:400 clamp(36px,4.8vw,68px)/1.02 var(--f-serif);letter-spacing:-.01em;margin:0 0 16px}
-    .sec>p.sub{font:400 clamp(19px,1.6vw,23px)/1.5 var(--f-body);color:var(--muted);max-width:660px;margin:0 0 42px}
-    .legend{display:flex;gap:20px;flex-wrap:wrap;font:500 12px var(--f-ui);color:var(--muted);margin-bottom:32px}
-    .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
-    .s{background:var(--ac)}.u{background:#3ddc84}.l{background:#e6b422}
-    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;transition:border-color .3s,transform .3s,box-shadow .3s}
-    .card:hover{border-color:var(--rb-red);transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(224,18,60,.5)}
-    .card h3{font:500 23px var(--f-serif);margin:0 0 6px}
-    .card small{display:block;font:400 13px var(--f-ui);color:var(--muted);margin-bottom:20px}
-    .badges{display:flex;flex-wrap:wrap;gap:8px}
-    .badges span{font:500 12px var(--f-ui);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
-    .badges span i.dot{margin-right:7px}
-    .timeline{border-left:2px solid var(--rb-red);padding-left:32px;max-width:860px}
-    .timeline h3{font:500 clamp(24px,2.4vw,32px) var(--f-serif);margin:0}
-    .timeline .when{font:600 13px var(--f-ui);color:var(--rb-red);margin:8px 0 18px;letter-spacing:.04em}
-    .timeline ul{margin:0;padding-left:18px;font:400 20px/1.6 var(--f-body);color:var(--muted);columns:2;column-gap:44px}
-    .contact-row{display:flex;flex-wrap:wrap;gap:12px}
-    .sec .cta{--c:var(--fg)}
-    .sec .cta.solid{--c:#fff}
-
-    .cert{display:block;cursor:zoom-in}
-    .cert img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:6px;margin-bottom:16px}
-    .cert h3{font-size:18px!important;margin:0!important}
-
-    .lightbox{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s ease}
-    .lightbox.active{opacity:1;pointer-events:auto}
-    .lightbox img{max-width:min(94vw,1200px);max-height:78vh;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:4px;box-shadow:0 10px 50px rgba(0,0,0,.6)}
-    .lightbox-caption{font:500 14px var(--f-ui);color:#ddd;text-align:center;margin:0}
-    .lightbox .cta{--c:#fff;margin:0}
-
-    footer{border-top:1px solid var(--line);padding:40px 4vw;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font:500 12px var(--f-ui);color:var(--muted)}
-    .footer-links{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-    .footer-links a{color:var(--fg);opacity:.75;transition:.25s}
-    .footer-links a:hover{opacity:1;color:var(--rb-red)}
-    .socials{display:flex;gap:16px;align-items:center}
-
-    /* apparition au scroll (classe posée par le JS) */
-    .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-    .reveal.in{opacity:1;transform:none}
-
-
-    [hidden]{display:none!important}
-
-    /* chiffres clés */
-    .stats{max-width:1240px;margin:0 auto;padding:84px 4vw 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-    .stat{display:flex;flex-direction:column;gap:14px;padding:6px 26px 6px 0}
-    .stat + .stat{padding-left:28px;border-left:1px solid var(--line)}
-    .stat b{display:block;font:800 clamp(54px,7.2vw,112px)/.92 var(--f-ui);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-    .stat b small{font:inherit;font-size:.5em;color:var(--rb-red);letter-spacing:0;margin-right:.04em;vertical-align:.52em}
-    .stat b i{font-style:normal}
-    .stat span{font:600 12px/1.55 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);max-width:230px}
-
-    /* titres : accent serif italique rouge, comme le nom du hero */
-    .sec h2 em{font-style:italic;color:var(--rb-red)}
-
-    /* cartes : halo qui suit le curseur + numéro */
-    .card{position:relative;overflow:hidden}
-    .card>*{position:relative}
-    .card::before{content:'';position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(224,18,60,.16),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
-    .card:hover::before{opacity:1}
-    .cards.num{counter-reset:c}
-    .cards.num .card{counter-increment:c}
-    .cards.num .card::after{content:counter(c,decimal-leading-zero);position:absolute;top:26px;right:26px;font:700 12px var(--f-ui);letter-spacing:.16em;color:var(--rb-red)}
-    .badges span{transition:border-color .25s,color .25s,transform .25s}
-    .badges span:hover{border-color:var(--rb-red);color:var(--rb-red);transform:translateY(-2px)}
-    .cert img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-    .cert:hover img{transform:scale(1.04)}
-
-    /* timeline : le trait rouge se dessine au scroll */
-    .timeline{position:relative;border-left:0;padding-left:36px}
-    .timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line)}
-    .timeline::after{content:'';position:absolute;left:0;top:8px;width:2px;height:calc((100% - 16px)*var(--tp,0));background:var(--rb-red);box-shadow:0 0 14px rgba(224,18,60,.55)}
-    .timeline h3{position:relative}
-    .timeline h3::before{content:'';position:absolute;left:-43px;top:.32em;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--rb-red)}
-    .timeline li::marker{color:var(--rb-red)}
-
-    /* veille */
-    #veille .badges span{font-size:15px;padding:12px 20px}
-    #veille .badges span:last-child{border-color:var(--rb-red);color:var(--rb-red)}
-
-    /* bloc contact : retour au « studio » clair du hero, avec le casque qui flotte */
-    .stage-wrap{position:relative;overflow:hidden;isolation:isolate;color:var(--ink);--fg:var(--ink);--muted:var(--ink-2);--line:rgba(14,20,50,.16);--card:#fff;
-      background:radial-gradient(110% 90% at 72% 40%,#f6f6f2 0%,var(--stage) 55%,var(--stage-2) 100%)}
-    .stage-wrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-    .stage-wrap .sec{position:relative;z-index:2;border-top:0;padding-block:130px}
-    .fh{position:absolute;z-index:1;top:50%;right:max(3vw,calc(50% - 600px));width:clamp(230px,29vw,430px);pointer-events:none;transform:translateY(calc(-50% + var(--hy,0px))) rotate(var(--hr,-8deg))}
-    .fh img{width:100%;height:auto;filter:drop-shadow(0 34px 40px rgba(12,22,70,.32));animation:bob 6s ease-in-out infinite}
-    @keyframes bob{50%{transform:translateY(-16px)}}
-    .bigmail{display:inline-flex;align-items:baseline;gap:.35em;font:800 clamp(24px,4.4vw,60px)/1.05 var(--f-ui);letter-spacing:-.035em;color:var(--ink);margin:0 0 40px;padding-bottom:6px;border-bottom:3px solid var(--rb-red);word-break:break-all;transition:color .25s}
-    .bigmail span{font-size:.7em;transition:transform .3s}
-    .bigmail:hover{color:var(--rb-red)}
-    .bigmail:hover span{transform:translate(6px,-6px)}
-
-    /* ---------- responsive ---------- */
-    @media (max-width:1180px){ .ods-nav{gap:14px} .ods-nav a,.ods-nav button{font-size:11.5px;letter-spacing:.08em} }
-    @media (max-width:980px){
-      .ods-burger{display:block}
-      .ods-nav{position:fixed;inset:60px 0 auto 0;flex-direction:column;align-items:flex-start;gap:6px;padding:20px 6vw 28px;background:var(--bg);color:var(--fg);border-bottom:1px solid var(--line);display:none}
-      .ods-nav.open{display:flex}
-      .ods-nav a,.ods-nav button{font-size:15px;opacity:.9;padding:10px 0}
-      .ods-nav .nav-cv{margin-top:8px}
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-body);
+      overflow-x: hidden;
     }
-    @media (max-width:899px){
-      .hero{min-height:0;background:var(--stage)}
-      .hero-ui{display:flex;flex-direction:column;min-height:0;padding:84px 5vw 30px;column-gap:0}
-      .hl-top{position:relative}
-      .hero h1{font-size:clamp(52px,15.5vw,92px);margin:16px 0 14px}
-      .hc{flex:none;height:var(--fig,72vw)}
-      .hl-bottom{margin-top:-64px;padding-top:80px;background:linear-gradient(to top,var(--stage) 66%,transparent)}
-      .lead{max-width:none;font-size:19px}
-      .hr-top{display:none}
-      .hr-bottom{align-items:flex-start;text-align:left;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-self:stretch;gap:16px;margin-top:6px}
-      .timeline ul{columns:1}
-      .stats{grid-template-columns:1fr 1fr;row-gap:34px;padding-top:60px}
-      .stat,.stat + .stat{padding:0 10px 0 0;border-left:0}
-      .stat:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
-      .stage-wrap .sec{padding-block:90px 300px}
-      .fh{top:auto;bottom:-20px;right:-10vw;width:62vw;transform:rotate(var(--hr,-8deg))}
-      footer{flex-direction:column;align-items:center;text-align:center}
-      .footer-links{align-items:center}
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+
+    .noise-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 9999; opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
-    @media (prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}
-      *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0ms!important}
-      .mq-track,.dispo i,#typing-text,.fh img{animation:none!important}
-      .reveal{opacity:1;transform:none}
+
+    .frame {
+      width: 100%; max-width: 1600px; margin: 0 auto;
+      min-height: 100vh; display: flex; flex-direction: column;
+      position: relative; z-index: 1;
+    }
+
+    header.site-header {
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+      padding: 30px 4vw;
+      background: transparent;
+      z-index: 100;
+      position: relative;
+    }
+
+    .nav { display: flex; gap: 30px; align-items: center; }
+    .nav a {
+      color: #fff; font-family: var(--font-ui); font-size: 18px;
+      text-transform: uppercase; letter-spacing: 1px;
+      opacity: 0.7; position: relative;
+    }
+    .nav a:hover, .nav a:focus { opacity: 1; transform: translateY(-2px); }
+    .nav a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+      background: #fff; transition: width 0.3s ease;
+    }
+    .nav a:hover::after { width: 100%; }
+
+    .logo { transition: transform 0.3s ease; display: block; }
+    .logo img { height: 120px; transition: transform 0.3s;}
+    .logo:hover { transform: scale(1.05); }
+
+    .right-wrap { display: flex; align-items: center; gap: 20px; }
+
+    .hamburger {
+      width: 30px; height: 24px; display: none; flex-direction: column;
+      justify-content: space-between; cursor: pointer; border: none; background: transparent; padding: 0;
+      z-index: 1001; 
+    }
+    .hamburger span {
+      display: block; height: 2px; background: #fff; width: 100%;
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(11px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-11px) rotate(-45deg); }
+
+    main {
+      flex: 1; display: grid; grid-template-columns: 1fr 400px;
+      gap: 60px; padding: 80px 4vw; align-items: start;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    body.animated main { opacity: 1; transform: none; }
+
+    h1 {
+      font-family: var(--font-serif); font-size: clamp(50px, 7vw, 100px);
+      line-height: 1; margin: 0 0 30px; font-weight: 400; color: #fff;
+    }
+    h1 span.break { display: block; margin-left: 40px; color: var(--accent-color); font-style: italic; }
+
+    .typewriter {
+      font-family: var(--font-ui); font-size: clamp(16px, 2vw, 24px);
+      font-weight: 300; margin-bottom: 30px; color: #ccc; letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    #typing-text { font-weight: 600; color: #fff; border-right: 2px solid #fff; }
+
+    p.lead {
+      max-width: 650px; font-size: clamp(18px, 1.5vw, 22px);
+      line-height: 1.6; margin: 0 0 50px; font-weight: 300; color: #dcdcdc;
+    }
+
+    .cta {
+      display: inline-block; background: transparent;
+      border: 1px solid rgba(255,255,255,0.3); color: #fff;
+      padding: 14px 28px; font-family: var(--font-ui);
+      font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
+      transition: all 0.3s; margin-right: 15px; margin-bottom: 15px;
+    }
+    .cta:hover { background: #fff; color: #000; border-color: #fff; transform: translateY(-2px); }
+
+    .side {
+      display: flex; flex-direction: column; align-items: flex-end;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.8s 0.2s ease, transform 0.8s 0.2s ease;
+    }
+    body.animated .side { opacity: 1; transform: none; }
+
+    .portrait {
+      width: 100%; max-width: 340px; aspect-ratio: 3/4; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+    }
+    .portrait img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(100%) contrast(1.1);
+      transition: all 0.5s ease; opacity: 0.8;
+    }
+    .portrait:hover img { filter: grayscale(0%); opacity: 1; transform: scale(1.03); }
+
+    .contact { margin-top: 30px; text-align: right; font-family: var(--font-ui); }
+    .contact a {
+      display: block; font-size: 14px; color: var(--accent-color); margin-bottom: 8px;
+      text-decoration: none; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .contact a:hover { color: #fff; text-decoration: underline; }
+    .contact .tel { color: #fff; font-size: 14px; letter-spacing: 1px; margin-top: 5px; }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.1); padding: 40px 4vw;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      font-family: var(--font-ui); font-size: 12px; color: var(--accent-color);
+    }
+    .footer-links { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .footer-links a { color: #fff; text-decoration: none; opacity: 0.7; }
+    .footer-links a:hover { opacity: 1; text-decoration: underline; }
+    .socials a { color: #fff; opacity: 0.7; transition: opacity 0.3s; }
+    .socials a:hover { opacity: 1; }
+
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: all 0.3s ease;
+    }
+    .overlay.active { opacity: 1; pointer-events: auto; }
+    .overlay a {
+      font-family: var(--font-serif); font-size: 32px; color: #fff; margin: 15px 0;
+      font-style: italic; opacity: 0.8;
+    }
+    .overlay a:hover { opacity: 1; letter-spacing: 1px; }
+
+    @media (max-width: 1100px) {
+      main { grid-template-columns: 1fr; gap: 40px; }
+      .side { align-items: flex-start; margin-top: 40px; }
+      .portrait { max-width: 300px; }
+      .contact { text-align: left; }
+      h1 { font-size: 60px; }
+    }
+    
+    @media (max-width: 880px) {
+      header.site-header {
+        justify-content: space-between; 
+        gap: 0;
+      }
+      .nav { display: none; }
+      .hamburger { display: flex; } 
+      
+      main { padding-top: 40px; }
+      footer { flex-direction: column; align-items: center; gap: 20px; }
+      .footer-links { align-items: center; }
     }
   </style>
-  <noscript><style>.hero #stage,.hero #topo{display:none}.reveal{opacity:1}</style></noscript>
+<style>
+/* ===== ODS — couche commune ===== */
+/* ODS — couche commune (accent, nav, thème clair, filtres, sections accueil) */
+:root{--ac:#6d5efc;--ac2:#9a93ff;--card:#111114;--line:rgba(255,255,255,.12)}
+::selection{background:var(--ac);color:#fff}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
+html[data-theme=light]{filter:invert(1) hue-rotate(180deg)}
+html[data-theme=light] img,html[data-theme=light] video,html[data-theme=light] iframe,html[data-theme=light] canvas{filter:invert(1) hue-rotate(180deg)}
+.frame{padding-top:72px}
+.ods-header{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;background:rgba(8,8,8,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.ods-logo{font:700 18px 'Manrope',sans-serif;letter-spacing:1px;color:#fff;text-decoration:none}
+.ods-nav{display:flex;gap:26px;align-items:center}
+.ods-nav a,.ods-nav button{font:400 13px 'Manrope',sans-serif;text-transform:uppercase;letter-spacing:1px;color:#fff;opacity:.65;text-decoration:none;background:none;border:0;cursor:pointer;padding:4px 0;border-bottom:1px solid transparent;transition:.25s}
+.ods-nav a:hover,.ods-nav button:hover,.ods-nav a.on{opacity:1;border-bottom-color:var(--ac2)}
+.ods-burger{display:none!important;font-size:22px!important}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:600}
+#glow{position:fixed;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(109,94,252,.16),transparent 65%);pointer-events:none;z-index:2;transition:opacity .3s}
+#totop{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(8,8,8,.8);color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:500}
+#totop.show{opacity:1;pointer-events:auto}
+.cta:hover,.btn-outline:hover,.btn-contact:hover{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
+.skill-tag{border-color:rgba(154,147,255,.45)!important}
+/* filtres projets */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.filters button{font:400 12px 'Manrope',sans-serif;color:#ddd;background:transparent;border:1px solid var(--line);border-radius:20px;padding:8px 14px;cursor:pointer;transition:.25s}
+.filters button:hover,.filters button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.project-card.hide{display:none}
+/* accueil */
+.hero{position:relative}#hero-canvas{position:absolute;inset:-40px -20px;width:calc(100% + 40px);height:calc(100% + 80px);z-index:-1;opacity:.55;pointer-events:none}
+.dispo{display:inline-flex;align-items:center;gap:10px;font:400 13px 'Manrope',sans-serif;border:1px solid var(--line);border-radius:30px;padding:8px 16px;margin:0 0 28px;color:#ddd}
+.dispo i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+.sec{max-width:1200px;margin:0 auto;padding:90px 4vw;border-top:1px solid var(--line)}
+.sec h2{font:400 clamp(34px,4.5vw,60px)/1.05 'Playfair Display',serif;margin:0 0 14px}
+.sec>p.sub{font:300 20px/1.5 'Cormorant Garamond',serif;color:#bbb;max-width:640px;margin:0 0 40px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font:400 12px 'Manrope',sans-serif;color:#aaa;margin-bottom:30px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.s{background:var(--ac)}.u{background:#3ddc84}.l{background:#e6b422}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px;transition:.3s}
+.card:hover{border-color:var(--ac);transform:translateY(-4px)}
+.card h3{font:500 22px 'Playfair Display',serif;margin:0 0 6px}
+.card small{display:block;font:300 13px 'Manrope',sans-serif;color:#999;margin-bottom:18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badges span{font:400 12px 'Manrope',sans-serif;border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+.timeline{border-left:1px solid var(--ac);padding-left:30px;max-width:820px}
+.timeline h3{font:500 26px 'Playfair Display',serif;margin:0}
+.timeline .when{font:400 13px 'Manrope',sans-serif;color:var(--ac2);margin:6px 0 16px}
+.timeline ul{margin:0;padding-left:18px;font:300 19px/1.6 'Cormorant Garamond',serif;color:#ccc;columns:2;column-gap:40px}
+.contact-row{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:880px){.ods-nav{position:fixed;inset:60px 0 auto 0;flex-direction:column;background:rgba(8,8,8,.97);padding:24px;gap:20px;display:none}.ods-nav.open{display:flex}.ods-burger{display:block!important}.timeline ul{columns:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}#glow,#hero-canvas{display:none}}
+.cert{text-decoration:none;color:inherit;display:block}.cert img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:4px;margin-bottom:16px}.cert h3{font-size:18px!important;margin:0!important}
+.cert{cursor:zoom-in}
+/* lightbox certifications */
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.lightbox.active{opacity:1;pointer-events:auto}
+.lightbox img{max-width:min(94vw,1200px);max-height:78vh;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:4px;box-shadow:0 10px 50px rgba(0,0,0,.6)}
+.lightbox-caption{font:400 14px 'Manrope',sans-serif;color:#ddd;text-align:center;margin:0}
+.lightbox .cta{margin:0;cursor:pointer}
+</style>
 </head>
 <body>
 
-  <div id="lights" aria-hidden="true">
-    <div class="lt"><i></i><i></i><i></i><i></i><i></i></div>
-    <p>ODS — Portfolio 2026</p>
-  </div>
-  <div id="progress"></div>
+  <div class="noise-overlay"></div>
 
-  <header class="ods-header">
-    <a class="ods-logo" href="index.html" aria-label="ODS, retour à l'accueil">ODS<b>.</b></a>
-    <nav class="ods-nav" id="nav" aria-label="Navigation principale">
-      <a href="index.html">Accueil</a>
-      <a href="apropos.html">À propos</a>
-      <a href="index.html#competences">Compétences</a>
-      <a href="projets.html">Projets</a>
-      <a href="index.html#experience">Expériences</a>
-      <a href="galerie.html">Galerie</a>
-      <a href="contact.html">Contact</a>
-      <button id="theme" type="button" aria-label="Changer de thème">◐ Thème</button>
-      <a class="nav-cv" href="oscar_dasv_cv.pdf">↓ CV</a>
-    </nav>
-    <button class="ods-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
-  </header>
+  <div class="frame">
 
-  <main>
-    <section class="hero" id="hero" aria-label="Présentation">
-      <canvas id="topo" aria-hidden="true"></canvas>
-      <canvas id="stage" role="img" aria-label="Portrait d'Oscar Da Silva portant un casque Red Bull. Le casque s'efface par endroits au passage du curseur."></canvas>
+    <header class="ods-header"><a class="ods-logo" href="index.html">ODS.</a>
+<nav class="ods-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apropos.html">À propos</a><a href="index.html#competences">Compétences</a><a href="projets.html">Projets</a><a href="index.html#experience">Expériences</a><a href="galerie.html">Galerie</a><a href="contact.html">Contact</a><button id="theme" type="button" aria-label="Changer de thème">◐ Thème</button></nav>
+<button class="ods-burger ods-nav-btn" type="button" aria-label="Menu" style="background:none;border:0;color:#fff;cursor:pointer">☰</button></header>
 
-      <div class="hero-ui">
-        <div class="hl-top">
-          <p class="dispo rv" style="--n:0"><i></i><b id="cd"></b><span>Disponible pour un stage dès le 22 février 2027</span></p>
-          <h1><span class="ln">Oscar</span><span class="ln it">Da Silva</span></h1>
-          <h2 class="typewriter rv" style="--n:3">Je crée des expériences <span id="typing-text"></span></h2>
+    <main>
+      <section class="hero"><canvas id="hero-canvas" aria-hidden="true"></canvas><p class="dispo"><i></i>Disponible pour un stage dès le 22 février 2027</p>
+        <h1>Oscar <span class="break">Da Silva</span></h1>
+        <h2 class="typewriter">Je crée des expériences <span id="typing-text"></span></h2>
+        <p class="lead">Je suis actuellement étudiant à l'université de Rouen Normandie, sur le campus d'Elbeuf, dans la formation BUT MMI en troisième année à la recherche d'un stage ou une alternance.</p>
+
+        <div style="margin-top: 40px;">
+          <a class="cta" href="projets.html">Voir les projets</a>
+          <a class="cta" href="galerie.html">Voir ma galerie</a>
+<a class="cta" href="contact.html">Me contacter</a>
+<a class="cta" href="oscar_dasv_cv.pdf">Télécharger mon CV</a>
         </div>
-
-        <div class="hc" aria-hidden="true"></div>
-
-        <div class="hl-bottom">
-          <p class="lead rv" style="--n:4">Je suis actuellement étudiant à l'université de Rouen Normandie, sur le campus d'Elbeuf, dans la formation BUT MMI en troisième année à la recherche d'un stage ou une alternance.</p>
-          <div class="ctas rv" style="--n:5">
-            <a class="cta solid" href="projets.html">Voir les projets</a>
-            <a class="cta" href="galerie.html">Voir ma galerie</a>
-            <a class="cta" href="contact.html">Me contacter</a>
-            <a class="cta" href="oscar_dasv_cv.pdf">Télécharger mon CV</a>
-          </div>
-        </div>
-
-        <ul class="spec hr-top rv" style="--n:3" aria-label="Spécialités">
-          <li><span>01</span>Front-end</li>
-          <li><span>02</span>WordPress</li>
-          <li><span>03</span>PrestaShop</li>
-          <li><span>04</span>Full-stack</li>
-        </ul>
-
-        <div class="hr-bottom rv" style="--n:5">
-          <button class="helmet-btn" id="helmetBtn" type="button" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-            <span id="helmetLbl">Retirer le casque</span>
-          </button>
-          <div class="contact">
-            <a href="mailto:oscar.dsv4@gmail.com">oscar.dsv4@gmail.com</a>
-            <a href="tel:+33763406909">07 63 40 69 09</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="mq-track">
-        <div class="mq-group"><span>Développeur web</span><span>Front-end</span><span>WordPress</span><span>PrestaShop</span><span>Full-stack</span><span>Intégration</span><span>SEO</span><span>UX/UI</span></div>
-        <div class="mq-group"><span>Développeur web</span><span>Front-end</span><span>WordPress</span><span>PrestaShop</span><span>Full-stack</span><span>Intégration</span><span>SEO</span><span>UX/UI</span></div>
-      </div>
-    </div>
-
-    <section class="stats" aria-label="Chiffres clés">
-      <div class="stat"><b data-to="2">2</b><span>mois de stage chez Digiactif</span></div>
-      <div class="stat"><b data-to="5">5</b><span>pôles de compétences</span></div>
-      <div class="stat"><b data-to="3">3</b><span>certifications</span></div>
-      <div class="stat" id="stat-cd"><b><small>J−</small><i data-to="77">77</i></b><span>avant mon départ en stage, le 22 février 2027</span></div>
-    </section>
-
-    <section class="sec" id="competences"><p class="eyebrow">01 — Savoir-faire</p><h2>Compétences <em>techniques</em></h2><p class="sub">Chaque technologie indique où je l'ai réellement pratiquée.</p>
-      <div class="legend"><span><i class="dot s"></i>Pratiqué en stage (Digiactif)</span><span><i class="dot u"></i>Utilisé en projet universitaire</span><span><i class="dot l"></i>En apprentissage</span></div>
-      <div class="cards num">
-        <article class="card"><h3>Front-End</h3><small>Interfaces et intégration</small><div class="badges"><span><i class="dot s"></i>HTML5</span><span><i class="dot s"></i>CSS3</span><span><i class="dot s"></i>JavaScript</span><span><i class="dot s"></i>Responsive Design</span><span><i class="dot s"></i>Animations CSS</span><span><i class="dot s"></i>Intégration de maquettes</span><span><i class="dot u"></i>Figma</span><span><i class="dot l"></i>React</span></div></article>
-        <article class="card"><h3>Back-End et intégration</h3><small>Logique applicative et données</small><div class="badges"><span><i class="dot u"></i>PHP</span><span><i class="dot u"></i>SQL</span><span><i class="dot s"></i>Formulaires HubSpot en JavaScript</span><span><i class="dot s"></i>Fichiers et templates du thème</span><span><i class="dot l"></i>API externes</span></div></article>
-        <article class="card"><h3>CMS et e-commerce</h3><small>Personnalisation de sites existants</small><div class="badges"><span><i class="dot s"></i>WordPress</span><span><i class="dot s"></i>PrestaShop</span><span><i class="dot s"></i>Smarty</span><span><i class="dot s"></i>HubSpot</span><span><i class="dot s"></i>Thèmes et pages personnalisées</span></div></article>
-        <article class="card"><h3>Outils et environnements</h3><small>Au quotidien</small><div class="badges"><span><i class="dot u"></i>VS Code</span><span><i class="dot u"></i>Git et GitHub</span><span><i class="dot u"></i>Figma</span><span><i class="dot u"></i>Adobe Creative Cloud</span><span><i class="dot u"></i>Canva</span><span><i class="dot u"></i>Notion</span><span><i class="dot u"></i>Trello</span><span><i class="dot u"></i>Excel</span></div></article>
-        <article class="card"><h3>SEO et optimisation</h3><small>Référencement naturel</small><div class="badges"><span><i class="dot s"></i>Audit technique</span><span><i class="dot s"></i>Balises Hn</span><span><i class="dot s"></i>Structure HTML</span><span><i class="dot s"></i>Maillage interne</span><span><i class="dot s"></i>Alt des images</span><span><i class="dot s"></i>Indexation</span></div></article>
-      </div>
-    </section>
-
-    <section class="sec" id="experience"><p class="eyebrow">02 — Parcours</p><h2>Expérience <em>professionnelle</em></h2><p class="sub">Un stage de deux mois dans une agence digitale normande.</p>
-      <div class="timeline"><h3>Digiactif — Stage en développement web</h3><p class="when">Avril à juin 2026 · deux mois</p><ul><li>Refonte de sites WordPress</li><li>Développement de pages PrestaShop</li><li>Intégration HTML/CSS</li><li>JavaScript</li><li>Smarty</li><li>HubSpot</li><li>Audits techniques et SEO</li><li>Travail sur maquettes et cahiers des charges</li></ul></div>
-      <p style="margin-top:34px"><a class="cta" href="projets.html">Voir les projets associés</a></p>
-    </section>
-
-    <section class="sec" id="formation"><p class="eyebrow">03 — Études</p><h2><em>Formation</em></h2>
-      <div class="cards">
-        <article class="card"><h3>BUT 3 MMI — Parcours Développement</h3><small>IUT de Rouen Normandie, campus d'Elbeuf</small><div class="badges"><span><i class="dot u"></i>Développement web</span><span><i class="dot u"></i>Intégration</span><span><i class="dot u"></i>Audiovisuel</span><span><i class="dot u"></i>UX/UI</span></div></article>
-        <article class="card"><h3>Bac STI2D</h3><small>ITEC et SIN</small><div class="badges"><span><i class="dot u"></i>Technique</span><span><i class="dot u"></i>Innovation</span></div></article>
-      </div>
-    </section>
-
-    <section class="sec" id="certifications"><p class="eyebrow">04 — Preuves</p><h2><em>Certifications</em></h2><p class="sub">Cliquez sur un certificat pour l'ouvrir en grand.</p>
-      <div class="cards">
-        <a class="card cert" href="images/certificat1.png" data-title="Refonte de sites WordPress - Digiactif"><img loading="lazy" src="images/certificat1.png" alt="Refonte de sites WordPress - Digiactif"><h3>Refonte de sites WordPress - Digiactif</h3></a>
-        <a class="card cert" href="images/certificat2.png" data-title="Formation Prestashop - Digiactif"><img loading="lazy" src="images/certificat2.png" alt="Formation Prestashop - Digiactif"><h3>Formation Prestashop - Digiactif</h3></a>
-        <a class="card cert" href="images/matlab.png" data-title="Certificat MATLAB - Matlab Project Helper"><img loading="lazy" src="images/matlab.png" alt="Certificat MATLAB - Matlab Project Helper"><h3>Certificat MATLAB - Matlab Project Helper</h3></a>
-      </div>
-    </section>
-
-    <section class="sec" id="veille"><p class="eyebrow">05 — Curiosités</p><h2>Veille et <em>centres d'intérêt</em></h2>
-      <div class="badges"><span>Développement web</span><span>Nouvelles technologies</span><span>Intelligence artificielle</span><span>UX/UI Design</span><span>E-commerce</span><span>Culture numérique</span><span>Sport automobile et Formule 1</span></div>
-    </section>
-
-    <div class="stage-wrap" id="contact-wrap">
-      <canvas id="topo2" aria-hidden="true"></canvas>
-      <div class="fh" aria-hidden="true" hidden><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
-      <section class="sec" id="contact-rapide"><p class="eyebrow">06 — Contact</p><h2>Travaillons <em>ensemble</em></h2><p class="sub">Je recherche un stage en développement web / Full-Stack à partir du 22 février 2027, ainsi qu'une alternance.</p>
-        <a class="bigmail" href="mailto:oscar.dsv4@gmail.com">oscar.dsv4@gmail.com<span aria-hidden="true">↗</span></a>
-        <div class="contact-row"><a class="cta solid" href="contact.html">Me contacter</a><a class="cta" target="_blank" rel="noopener" href="https://www.linkedin.com/in/oscar-da-silva-3b440b284/">LinkedIn</a><a class="cta" target="_blank" rel="noopener" href="https://github.com/oscar2223">GitHub</a><a class="cta" href="oscar_dasv_cv.pdf">Télécharger mon CV</a></div>
       </section>
-    </div>
-  </main>
 
-  <footer>
-    <div>©2026 Oscar Da Silva</div>
-    <div class="footer-links">
-      <a href="oscar_dasv_cv.pdf">Télécharger mon CV</a>
-      <div class="socials">
-        <a href="https://instagram.com/oscar.ds7" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-        <a href="https://www.linkedin.com/in/oscar-da-silva-3b440b284/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
-        <a href="https://www.tiktok.com/@oscar.ds7" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg></a>
+      <aside class="side" aria-label="Contact et portrait">
+        <div class="portrait" aria-hidden="true">
+          <img loading="lazy" src="images/Rectangle 3.png" alt="Portrait">
+        </div>
+
+        <div class="contact">
+          <a href="mailto:oscar.dsv4@gmail.com">oscar.dsv4@gmail.com</a>
+          <div class="tel">07 63 40 69 09</div>
+        </div>
+      </aside>
+    </main>
+<section class="sec" id="competences"><h2>Compétences techniques</h2><p class="sub">Chaque technologie indique où je l'ai réellement pratiquée.</p>
+<div class="legend"><span><i class="dot s"></i>Pratiqué en stage (Digiactif)</span><span><i class="dot u"></i>Utilisé en projet universitaire</span><span><i class="dot l"></i>En apprentissage</span></div><div class="cards"><article class="card"><h3>Front-End</h3><small>Interfaces et intégration</small><div class="badges"><span><i class="dot s"></i>HTML5</span><span><i class="dot s"></i>CSS3</span><span><i class="dot s"></i>JavaScript</span><span><i class="dot s"></i>Responsive Design</span><span><i class="dot s"></i>Animations CSS</span><span><i class="dot s"></i>Intégration de maquettes</span><span><i class="dot u"></i>Figma</span><span><i class="dot l"></i>React</span></div></article><article class="card"><h3>Back-End et intégration</h3><small>Logique applicative et données</small><div class="badges"><span><i class="dot u"></i>PHP</span><span><i class="dot u"></i>SQL</span><span><i class="dot s"></i>Formulaires HubSpot en JavaScript</span><span><i class="dot s"></i>Fichiers et templates du thème</span><span><i class="dot l"></i>API externes</span></div></article><article class="card"><h3>CMS et e-commerce</h3><small>Personnalisation de sites existants</small><div class="badges"><span><i class="dot s"></i>WordPress</span><span><i class="dot s"></i>PrestaShop</span><span><i class="dot s"></i>Smarty</span><span><i class="dot s"></i>HubSpot</span><span><i class="dot s"></i>Thèmes et pages personnalisées</span></div></article><article class="card"><h3>Outils et environnements</h3><small>Au quotidien</small><div class="badges"><span><i class="dot u"></i>VS Code</span><span><i class="dot u"></i>Git et GitHub</span><span><i class="dot u"></i>Figma</span><span><i class="dot u"></i>Adobe Creative Cloud</span><span><i class="dot u"></i>Canva</span><span><i class="dot u"></i>Notion</span><span><i class="dot u"></i>Trello</span><span><i class="dot u"></i>Excel</span></div></article><article class="card"><h3>SEO et optimisation</h3><small>Référencement naturel</small><div class="badges"><span><i class="dot s"></i>Audit technique</span><span><i class="dot s"></i>Balises Hn</span><span><i class="dot s"></i>Structure HTML</span><span><i class="dot s"></i>Maillage interne</span><span><i class="dot s"></i>Alt des images</span><span><i class="dot s"></i>Indexation</span></div></article></div></section>
+<section class="sec" id="experience"><h2>Expérience professionnelle</h2><p class="sub">Un stage de deux mois dans une agence digitale normande.</p>
+<div class="timeline"><h3>Digiactif — Stage en développement web</h3><p class="when">Avril à juin 2026 · deux mois</p><ul><li>Refonte de sites WordPress</li><li>Développement de pages PrestaShop</li><li>Intégration HTML/CSS</li><li>JavaScript</li><li>Smarty</li><li>HubSpot</li><li>Audits techniques et SEO</li><li>Travail sur maquettes et cahiers des charges</li></ul></div>
+<p style="margin-top:30px"><a class="cta" href="projets.html">Voir les projets associés</a></p></section>
+<section class="sec" id="formation"><h2>Formation</h2><div class="cards"><article class="card"><h3>BUT 3 MMI — Parcours Développement</h3><small>IUT de Rouen Normandie, campus d'Elbeuf</small><div class="badges"><span><i class="dot u"></i>Développement web</span><span><i class="dot u"></i>Intégration</span><span><i class="dot u"></i>Audiovisuel</span><span><i class="dot u"></i>UX/UI</span></div></article><article class="card"><h3>Bac STI2D</h3><small>ITEC et SIN</small><div class="badges"><span><i class="dot u"></i>Technique</span><span><i class="dot u"></i>Innovation</span></div></article></div></section>
+<section class="sec" id="certifications"><h2>Certifications</h2><p class="sub">Cliquez sur un certificat pour l'ouvrir en grand.</p><div class="cards"><a class="card cert" href="images/certificat1.png" data-title="Refonte de sites WordPress - Digiactif"><img loading="lazy" src="images/certificat1.png" alt="Refonte de sites WordPress - Digiactif"><h3>Refonte de sites WordPress - Digiactif</h3></a><a class="card cert" href="images/certificat2.png" data-title="Formation Prestashop - Digiactif"><img loading="lazy" src="images/certificat2.png" alt="Formation Prestashop - Digiactif"><h3>Formation Prestashop - Digiactif</h3></a><a class="card cert" href="images/matlab.png" data-title="Certificat MATLAB - Matlab Project Helper"><img loading="lazy" src="images/matlab.png" alt="Certificat MATLAB - Matlab Project Helper"><h3>Certificat MATLAB - Matlab Project Helper</h3></a></div></section>
+<section class="sec" id="veille"><h2>Veille et centres d'intérêt</h2><div class="badges"><span>Développement web</span><span>Nouvelles technologies</span><span>Intelligence artificielle</span><span>UX/UI Design</span><span>E-commerce</span><span>Culture numérique</span><span>Sport automobile et Formule 1</span></div></section>
+<section class="sec" id="contact-rapide"><h2>Travaillons ensemble</h2><p class="sub">Je recherche un stage en développement web / Full-Stack à partir du 22 février 2027, ainsi qu'une alternance.</p>
+<div class="contact-row"><a class="cta" href="contact.html">Me contacter</a><a class="cta" target="_blank" rel="noopener" href="https://www.linkedin.com/in/oscar-da-silva-3b440b284/">LinkedIn</a><a class="cta" target="_blank" rel="noopener" href="https://github.com/oscar2223">GitHub</a><a class="cta" href="oscar_dasv_cv.pdf">Télécharger mon CV</a></div></section>
+
+    <footer>
+      <div>©2026 Oscar Da Silva</div>
+      <div class="footer-links">
+        <a href="oscar_dasv_cv.pdf">Télécharger mon CV</a>
+        
+        <div class="socials" style="display:flex;gap:15px;align-items:center;margin-top:10px;">
+          <a href="https://instagram.com/oscar.ds7" target="_blank" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/oscar-da-silva-3b440b284/" target="_blank" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+          <a href="https://www.tiktok.com/@oscar.ds7" target="_blank" aria-label="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+          </a>
+        </div>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
-  <button id="totop" type="button" aria-label="Retour en haut">↑</button>
+  <div id="overlay" class="overlay">
+    <a href="index.html">Home</a>
+    <a href="projets.html">Projets</a>
+    <a href="apropos.html">À Propos</a>
+    <a href="contact.html">Contact</a>
+    <button id="closeOverlay" class="cta" style="margin-top:30px; border-color:#fff;">Fermer</button>
+  </div>
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu du certificat" aria-hidden="true">
     <img id="lightbox-img" src="" alt="">
@@ -435,433 +332,104 @@
   </div>
 
   <script>
-  (() => {
-    'use strict';
-    const d = document, r = d.documentElement;
-    const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-    const lerp = (a, b, t) => a + (b - a) * t;
-    const sstep = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
-    const hero = $('#hero');
-    let scrollP = 0;
+    document.addEventListener('DOMContentLoaded', ()=> document.body.classList.add('animated'));
 
-    /* =============== chrome : thème, menu, progression =============== */
-    const setTheme = n => { r.dataset.theme = n; try { localStorage.setItem('ods-theme', n); } catch (e) {} };
-    $('#theme')?.addEventListener('click', () => setTheme(r.dataset.theme === 'light' ? 'dark' : 'light'));
+    const hamburger = document.getElementById('hamburger');
+    const overlay = document.getElementById('overlay');
+    const closeOverlay = document.getElementById('closeOverlay');
 
-    const nav = $('#nav'), burger = $('.ods-burger');
-    burger?.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
-    $$('.ods-nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger?.setAttribute('aria-expanded', 'false'); }));
-    const here = location.pathname.split('/').pop() || 'index.html';
-    $$('.ods-nav a').forEach(a => { if (a.getAttribute('href') === here) a.classList.add('on'); });
-
-    const tl = $('.timeline'), fh = $('.fh'), cw = $('#contact-wrap');
-    const bar = $('#progress'), up = $('#totop');
-    up.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
-    const onScroll = () => {
-      const h = r.scrollHeight - innerHeight;
-      bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
-      up.classList.toggle('show', scrollY > 600);
-      const hh = hero.offsetHeight;
-      d.body.classList.toggle('scrolled', scrollY > 24);
-      d.body.classList.toggle('past', scrollY > hh - 90);
-      scrollP = clamp(scrollY / (hh * 0.8), 0, 1);
-      hero.style.setProperty('--sp', scrollP.toFixed(3));
-      if (tl) { const b = tl.getBoundingClientRect(); tl.style.setProperty('--tp', reduce ? 1 : clamp((innerHeight * .72 - b.top) / b.height, 0, 1).toFixed(3)); }
-      if (fh && !fh.hidden) { const b = cw.getBoundingClientRect(), p = clamp((innerHeight - b.top) / (innerHeight + b.height), 0, 1); fh.style.setProperty('--hy', reduce ? '0px' : ((.5 - p) * 160).toFixed(1) + 'px'); fh.style.setProperty('--hr', reduce ? '-8deg' : (-18 + p * 28).toFixed(1) + 'deg'); }
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
-    onScroll();
-
-    /* =============== textes du hero =============== */
-    const h1 = $('.hero h1');
-    h1.setAttribute('aria-label', 'Oscar Da Silva');
-    $$('.ln', h1).forEach((ln, li) => {
-      const txt = ln.textContent; ln.textContent = '';
-      [...txt].forEach((c, i) => {
-        const s = d.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true');
-        s.style.setProperty('--i', i + li * 4); s.textContent = c === ' ' ? ' ' : c; ln.append(s);
-      });
-    });
-
-    const tt = $('#typing-text'), words = ['digitales.', 'interactives.', 'créatives.'];
-    if (tt) {
-      if (reduce) tt.textContent = words[0];
-      else {
-        let wi = 0, ci = 0, del = false;
-        (function type() {
-          const w = words[wi]; ci += del ? -1 : 1; tt.textContent = w.slice(0, ci);
-          let sp = del ? 45 : 105;
-          if (!del && ci === w.length) { del = true; sp = 1800; }
-          else if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; sp = 380; }
-          setTimeout(type, sp);
-        })();
+    function toggleMenu(){
+      const isOpen = hamburger.classList.contains('open');
+      if(isOpen){
+        overlay.classList.remove('active');
+        hamburger.classList.remove('open');
+      } else {
+        overlay.classList.add('active');
+        hamburger.classList.add('open');
       }
     }
-    const dayN = Math.ceil((new Date(2027, 1, 22) - new Date()) / 864e5);
-    const cd = $('#cd'); if (cd) { if (dayN > 0) cd.textContent = 'J−' + dayN; else cd.remove(); }
-    const statCd = $('#stat-cd');
-    if (statCd) { if (dayN > 0) { const i = $('i', statCd); i.dataset.to = dayN; i.textContent = dayN; } else statCd.remove(); }
 
-    /* chiffres clés : décompte à l'apparition */
-    const counters = $$('.stats [data-to]');
-    if (counters.length) {
-      const run = el => { const to = +el.dataset.to; if (reduce) { el.textContent = to; return; } const t0 = performance.now(); (function f(n) { const u = clamp((n - t0) / 1500, 0, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - u, 3))); if (u < 1) requestAnimationFrame(f); })(t0); };
-      if (!reduce) counters.forEach(el => { el.textContent = '0'; });
-      const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('[data-to]', e.target).forEach(run); cio.unobserve(e.target); } }), { threshold: .4 });
-      cio.observe($('.stats'));
+    if(hamburger) hamburger.addEventListener('click', toggleMenu);
+    if(closeOverlay) closeOverlay.addEventListener('click', toggleMenu);
+
+    const textElement = document.getElementById('typing-text');
+    const words = ["digitales.", "interactives.", "créatives."];
+    let wordIndex = 0, charIndex = 0, isDeleting = false;
+
+    function type() {
+      const currentWord = words[wordIndex];
+      if (isDeleting) {
+        textElement.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        textElement.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let typeSpeed = isDeleting ? 50 : 150;
+      if (!isDeleting && charIndex === currentWord.length) {
+        isDeleting = true; typeSpeed = 2000;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false; wordIndex = (wordIndex + 1) % words.length; typeSpeed = 500;
+      }
+      setTimeout(type, typeSpeed);
     }
-
-    /* =============== apparition au scroll + lightbox =============== */
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('in'); io.unobserve(t); setTimeout(() => { t.classList.remove('reveal', 'in'); t.style.transitionDelay = ''; }, 1500); } }), { threshold: .12 });
-    $$('.sec .eyebrow,.sec h2,.sec .sub,.sec .legend,.sec .card,.sec .timeline,.sec .timeline li,.sec>.badges,.sec .bigmail,.sec .contact-row').forEach(el => { if (!reduce) { el.classList.add('reveal'); io.observe(el); } });
-    $$('.cards').forEach(g => $$('.card', g).forEach((c, i) => { c.style.transitionDelay = (i % 3) * 90 + 'ms'; }));
-    $$('.timeline li').forEach((li, i) => { li.style.transitionDelay = i * 70 + 'ms'; });
-    $$('.card').forEach(c => c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - b.left) + 'px'); c.style.setProperty('--my', (e.clientY - b.top) + 'px'); }));
-
-    const lb = $('#lightbox'), lbImg = $('#lightbox-img'), lbCap = $('#lightbox-caption'), lbClose = $('#lightbox-close');
-    let lastFocus = null;
-    const openLb = a => {
-      lastFocus = a; const im = a.querySelector('img');
-      lbImg.src = a.getAttribute('href'); lbImg.alt = im ? im.alt : ''; lbCap.textContent = a.dataset.title || '';
-      lb.classList.add('active'); lb.setAttribute('aria-hidden', 'false'); d.body.style.overflow = 'hidden'; lbClose.focus();
-    };
-    const closeLb = () => { lb.classList.remove('active'); lb.setAttribute('aria-hidden', 'true'); d.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
-    $$('.cert').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openLb(a); }));
-    lbClose.addEventListener('click', closeLb);
-    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-    d.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('active')) closeLb(); });
-
-    /* =============== bruit de valeur 3D (lignes topographiques) =============== */
-    const hash = (x, y, z) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1274126177); h = Math.imul(h ^ (h >>> 13), 1103515245); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-    const vnoise = (x, y, z) => {
-      const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
-      const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
-      const n = (a, b, c) => hash(xi + a, yi + b, zi + c);
-      const x00 = lerp(n(0, 0, 0), n(1, 0, 0), u), x10 = lerp(n(0, 1, 0), n(1, 1, 0), u), x01 = lerp(n(0, 0, 1), n(1, 0, 1), u), x11 = lerp(n(0, 1, 1), n(1, 1, 1), u);
-      return lerp(lerp(x00, x10, v), lerp(x01, x11, v), w);
-    };
-    const fbm = (x, y, z) => vnoise(x, y, z) * .6 + vnoise(x * 2.07 + 5.2, y * 2.07 + 1.3, z * 1.5) * .28 + vnoise(x * 4.1 + 9.1, y * 4.1 + 3.7, z * 2) * .12;
-
-    const P = { x: -9999, y: -9999, inside: false };          // pointeur réel (px, repère du hero)
-    const B = { x: -9999, y: -9999, s: 0 };                  // point d'attraction des lignes (pointeur ou fantôme)
-
-    function Topo(cv, opt = {}) {
-      const c = cv.getContext('2d'), S = 20, LV = [];
-      for (let i = 0; i < 16; i++) LV.push(.2 + i * .04);
-      let W = 0, H = 0, gx = 0, gy = 0, v = null;
-      const size = (w, h, dpr) => { W = w; H = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0); gx = Math.ceil(w / S) + 2; gy = Math.ceil(h / S) + 2; v = new Float32Array(gx * gy); };
-      const draw = t => {
-        if (!v) return;
-        const z = t * 0.00005 + (opt.seed || 0), k = 1 / 235, sg = 2 * 150 * 150, ps = opt.bump ? B.s : 0;
-        for (let j = 0; j < gy; j++) for (let i = 0; i < gx; i++) {
-          const x = i * S, y = j * S; let val = fbm(x * k + 3.1, y * k + 7.7, z);
-          if (ps > 0.01) { const dx = x - B.x, dy = y - B.y; val += .26 * ps * Math.exp(-(dx * dx + dy * dy) / sg); }
-          v[j * gx + i] = val;
-        }
-        c.clearRect(0, 0, W, H);
-        c.lineWidth = 1;
-        for (let pass = 0; pass < 2; pass++) {
-          c.strokeStyle = pass ? 'rgba(14,32,92,.22)' : 'rgba(14,32,92,.105)'; c.beginPath();
-          for (let li = 0; li < LV.length; li++) {
-            if ((li % 4 === 0) !== !!pass) continue;
-            const L = LV[li];
-            for (let j = 0; j < gy - 1; j++) for (let i = 0; i < gx - 1; i++) {
-              const a = v[j * gx + i], b = v[j * gx + i + 1], cc = v[(j + 1) * gx + i + 1], dd = v[(j + 1) * gx + i];
-              const idx = (a > L ? 8 : 0) | (b > L ? 4 : 0) | (cc > L ? 2 : 0) | (dd > L ? 1 : 0);
-              if (idx === 0 || idx === 15) continue;
-              const x = i * S, y = j * S;
-              const tx = x + S * (L - a) / (b - a), ry = y + S * (L - b) / (cc - b), bx = x + S * (L - dd) / (cc - dd), ly = y + S * (L - a) / (dd - a);
-              switch (idx) {
-                case 1: case 14: c.moveTo(x, ly); c.lineTo(bx, y + S); break;
-                case 2: case 13: c.moveTo(bx, y + S); c.lineTo(x + S, ry); break;
-                case 3: case 12: c.moveTo(x, ly); c.lineTo(x + S, ry); break;
-                case 4: case 11: c.moveTo(tx, y); c.lineTo(x + S, ry); break;
-                case 6: case 9: c.moveTo(tx, y); c.lineTo(bx, y + S); break;
-                case 7: case 8: c.moveTo(tx, y); c.lineTo(x, ly); break;
-                default: { // selles (5 et 10)
-                  const hi = (a + b + cc + dd) / 4 > L;
-                  if ((idx === 5) === hi) { c.moveTo(tx, y); c.lineTo(x, ly); c.moveTo(bx, y + S); c.lineTo(x + S, ry); }
-                  else { c.moveTo(tx, y); c.lineTo(x + S, ry); c.moveTo(x, ly); c.lineTo(bx, y + S); }
-                }
-              }
-            }
-          }
-          c.stroke();
-        }
-      };
-      return { size, draw };
-    }
-
-    /* =============== scène : portrait + casque + masque organique =============== */
-    function Stage(head, helm, topo) {
-      const cv = $('#stage'), ctx = cv.getContext('2d');
-      const lay = d.createElement('canvas'), lc = lay.getContext('2d');
-      const HEAD = head ? { w: head.naturalWidth, h: head.naturalHeight } : { w: 728, h: 1001 };
-      /* Un JPEG n'a pas de transparence : le portrait est découpé ici, avec le contour de la silhouette (repère 728 × 1001 px) */
-      const OUTLINE = [495,81,487,80.5,485,83.5,482.5,83.5,470,77.5,467.5,75.5,461,74.5,454.5,70,451.5,70.5,450,70,445,66.5,447,65.5,447,64.5,444.5,63.5,445,66,443.5,67.5,442,67.5,438.5,64.5,434,63,432.5,61.5,432.5,60,433.5,59,437,60,436,59,433.5,59,431,57,426,57.5,424,56.5,419,56,417.5,55,412.5,54.5,411,56,409,56,407.5,55,402,54.5,398,52.5,395.5,53.5,386.5,54.5,385.5,53.5,386.5,52,383.5,52.5,380,54.5,377.5,57.5,375.5,57.5,374.5,60.5,372,62.5,370,61,368,63,365.5,63.5,364,66.5,362.5,68,361,68,358,72.5,355,73,354.5,75.5,352.5,77.5,347,71,342,70,335.5,66,331,66,328,64.5,325,64.5,321.5,63.5,301.5,64.5,296,66.5,293,66.5,289,68.5,285,69,277.5,72,266,74.5,263,76,258,76,250.5,78.5,248.5,78.5,247.5,77.5,248,76,250.5,73.5,248.5,74,247,75.5,240,79,224,91.5,219.5,94,217,96.5,214,97.5,208,102.5,204.5,103.5,200.5,107.5,195,111,192,112,190,114,185.5,116.5,177,124.5,172,130.5,174.5,133,174.5,134.5,172,139.5,171.5,143,172.5,143.5,173.5,142.5,173.5,141,176,138.5,177,138.5,178,139.5,177,142,177.5,144.5,175.5,148,173.5,149.5,171,154.5,170,158.5,165.5,165,164.5,167.5,156,178,156.5,180.5,153.5,191,152.5,193,149,196.5,148.5,198.5,149,201,148,203,142.5,208.5,143.5,213,142.5,222.5,144,230,140.5,234.5,135,236.5,132.5,239.5,132.5,240.5,134.5,242.5,134.5,244.5,128.5,250.5,128.5,256,129.5,258.5,129.5,261,128,263.5,128.5,266.5,131,265.5,133,266.5,135.5,266.5,139,265,141,267,140,269.5,138,271.5,135.5,272.5,131.5,275.5,136.5,275,137.5,276,137.5,280.5,138.5,282,138.5,288.5,140,291,141,296,145,298.5,147,298.5,148.5,300,148.5,302,151,304,152.5,309,154.5,310,158.5,314.5,159,316.5,161.5,319,162,322.5,163.5,324,165.5,330,165.5,332,169,340.5,169,343,167,347,167,351.5,169.5,359,173,385.5,178.5,395.5,182.5,405,185,413.5,185,415.5,188,424.5,194,438,195.5,444,198.5,449,205,454.5,211,456.5,213.5,459,214.5,469,217,474.5,218,482,219.5,485,220.5,491.5,222,494,222,495.5,224,498,224.5,503.5,226,505.5,226,507,231.5,520.5,233,526.5,235,529,237.5,535,237.5,536.5,240,540,239.5,541.5,241,543.5,242.5,544,244.5,546,245,549,247,550.5,248.5,554.5,252,558,252,559.5,254,561,254.5,563.5,257,567.5,259.5,568.5,261,570,261.5,573.5,263.5,574,265,575.5,265,577.5,267,578,270.5,583.5,274.5,587,275.5,589,276,594.5,277,596.5,276.5,599,277,605.5,275,608,274,611,262,625.5,258,633,255,636.5,244.5,640.5,230.5,650,226,654.5,221,657.5,218.5,657,196.5,665,193.5,667,193.5,669,188,674,184.5,675,177,682,174,681.5,171.5,684,169,683.5,167,684,157.5,694.5,154,696,150.5,699,147.5,699.5,144,703,142,702.5,138.5,705.5,136.5,705.5,134,707,131.5,706,125,712,125,713,122.5,716,121.5,715,122.5,712.5,106,732.5,104,737,104,739.5,101,742,100,745,98,747,94,755,94,757,91.5,760,89,760.5,87.5,763.5,85,766,82.5,767,81,768.5,75.5,779.5,75.5,782.5,73,786,69,800.5,67.5,802.5,66.5,803,65,802.5,61,808.5,60.5,815.5,57.5,823,57.5,830.5,58,831,56,836,54,838,55,844,51.5,851.5,51.5,853,53,854.5,53,855.5,50,861.5,49,866,44.5,873.5,45,877.5,44.5,880,42,883.5,42,885.5,39,894,37,895.5,34,893.5,32,896.5,31,900,31,904,29,912,29.5,914.5,29,918.5,30,925,31,926,30.5,944.5,31,945,31,957.5,32,967,31,969,30.5,976,28.5,983,29,1000.5,727.5,1000.5,727.5,663.5,721.5,663.5,720.5,664.5,709.5,664.5,708.5,665.5,697.5,665.5,696.5,666.5,688,666.5,687,665.5,682,665.5,681,664.5,676,664.5,675,663.5,670,663.5,669,662.5,664,662.5,663,661.5,660,661.5,649,652.5,646,646.5,646,644.5,644,641.5,644,638.5,643,637,635,634.5,631,634.5,626,633,612.5,631.5,603,627,597.5,625.5,590.5,621.5,584.5,620.5,577,615,574,612,572,606,571,593.5,568.5,584.5,565.5,579.5,561,574.5,557.5,565,556,563.5,554,559.5,551.5,556.5,546.5,553.5,541,547,539.5,547.5,539,548.5,538.5,563,537,564.5,521.5,564.5,520,563,520,539.5,519,536.5,522,531,522,528,524,524.5,524,523,527.5,518.5,528,514.5,533,503.5,533,501,538.5,488,539,484.5,540.5,482.5,541,478,544,471.5,544,468.5,545,467,546,461,547,459.5,547,457,548.5,452,548,451,554,445,560,436,560.5,427,563,420,563.5,414.5,566,407,567,397.5,569.5,392.5,571.5,385,573.5,382,577,373.5,580,361,580,356,581,354,581,342,582,338.5,582.5,324.5,584,320.5,585.5,311.5,587.5,309.5,589,305.5,589,301.5,592,298.5,592,295.5,593.5,293,594.5,289,594,286,598,281,601,279,601,278,603.5,275.5,604,273.5,607,270.5,608.5,266,611,263.5,611,262,612.5,260,614,254.5,609,249,609,246,608,244,608,241.5,609.5,238,609,229.5,607,222,603,216,598.5,212,598,209,596,207,596,205.5,592.5,202.5,590.5,202.5,589.5,201.5,590.5,197.5,587.5,192.5,587.5,190.5,590.5,185.5,590.5,184,587,184,584.5,181.5,583.5,178.5,580.5,175.5,580.5,173.5,578,169.5,578,168,570.5,159,569,155.5,567,154.5,563,150.5,561,146.5,554.5,139.5,554,137.5,549,133.5,545.5,134,541.5,129.5,540,125.5,537.5,124,526.5,120,522,119.5,515.5,113.5,507,108.5,500,102,495,95.5,495,94.5,497,93,494,88.5,495,85,494.5,84.5];
-      const CUTOUT = !!head && /\.jpe?g(\?|#|$)/i.test(head.src);
-      let fadeC = null;
-      const shoulderFade = () => {            // fondu de l'épaule droite (coupée par le cadre de la photo)
-        if (fadeC) return fadeC;
-        const w = 128, h = 256, c = d.createElement('canvas'); c.width = w; c.height = h;
-        const x = c.getContext('2d'), id = x.createImageData(w, h);
-        for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-          const fr = sstep(0, 1, clamp((1 - i / (w - 1)) / .2, 0, 1)), ramp = clamp((j / (h - 1) * 1001 - 520) / 120, 0, 1);
-          id.data[(j * w + i) * 4 + 3] = Math.round(255 * (1 - (1 - fr) * ramp));
-        }
-        x.putImageData(id, 0, 0); return (fadeC = c);
-      };
-      const FACE = { x: 375, y: 350 };                       // centre des yeux dans l'image de la tête
-      const HELM = { x: 90, y: -32, w: 570, h: 744 };        // position du casque dans le repère de l'image de la tête
-      const CELL = 4, FMAX = 2;
-      let W = 0, H = 0, D = 1, k = 1, ox = 0, oy = 0, gw = 0, gh = 0, hw = 0, hh = 0, hx = 0, hy = 0, baseR = 80;
-      let f, cA, cS, cB, xA, xS, xB, iA, iS, iB, dA, dS, dB, sprite, headC, spad = 0, active = false, r0 = 0, r1 = -1;
-
-      const LA = new Uint8ClampedArray(256), LS = new Uint8ClampedArray(256), LB = new Uint8ClampedArray(256);
-      for (let j = 0; j < 256; j++) { const x = j / 160; LA[j] = 255 * sstep(.45, .56, x); LS[j] = 255 * .34 * sstep(.28, .5, x) * (1 - sstep(.5, .9, x)); LB[j] = 255 * .11 * sstep(.4, .54, x); }
-      const KER = new Float32Array(256); for (let j = 0; j < 256; j++) KER[j] = Math.exp(-(j / 63.75) * 1.9);
-
-      const par = { x: 0, y: 0 }, tp = { x: 0, y: 0 };
-      let manual = 0, manualT = 0, introT0 = null, last = null, lastMove = -1e9, curMode = 0, running = false, visible = true, prev = 0, frameN = 0;
-      const easeBack = u => { const c1 = 1, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
-
-      function mkSmall(rgb) {
-        const c = d.createElement('canvas'); c.width = gw; c.height = gh; const x = c.getContext('2d'); const id = x.createImageData(gw, gh);
-        for (let i = 0; i < gw * gh; i++) { id.data[i * 4] = rgb[0]; id.data[i * 4 + 1] = rgb[1]; id.data[i * 4 + 2] = rgb[2]; }
-        return [c, x, id];
-      }
-
-      function layout(force) {
-        const rect0 = hero.getBoundingClientRect();
-        const w = Math.round(rect0.width), mobile = w < 900;
-        if (mobile) { k = clamp(.86 * w / HELM.w, .3, .95); hero.style.setProperty('--fig', Math.round((HELM.h + 190) * k) + 'px'); }
-        else hero.style.removeProperty('--fig');
-        const rect = hero.getBoundingClientRect(), h = Math.round(rect.height);
-        if (!force && w === W && h === H) return;
-        W = w; H = h; D = Math.min(devicePixelRatio || 1, 1.6);
-        for (const c of [cv, lay]) { c.width = Math.round(W * D); c.height = Math.round(H * D); }
-        if (!mobile) k = Math.min((H - 92) / (HEAD.h - HELM.y), .42 * W / HELM.w);
-        ox = W / 2 - FACE.x * k;
-        if (mobile) { const hc = $('.hc'); oy = hc.offsetTop + hc.offsetParent.offsetTop - HELM.y * k; }
-        else oy = H - HEAD.h * k + 7;
-        hx = ox + HELM.x * k; hy = oy + HELM.y * k; hw = HELM.w * k; hh = hw * (helm ? helm.naturalHeight / helm.naturalWidth : HELM.h / HELM.w);
-        baseR = clamp(hw * .2, 44, 150);
-
-        // champ du masque
-        gw = Math.ceil(W / CELL) + 2; gh = Math.ceil(H / CELL) + 2;
-        f = new Float32Array(gw * gh); active = false; r0 = gh; r1 = -1;
-        [cA, xA, iA] = mkSmall([0, 0, 0]); [cS, xS, iS] = mkSmall([8, 14, 52]); [cB, xB, iB] = mkSmall([96, 112, 152]);
-        dA = iA.data; dS = iS.data; dB = iB.data;
-
-        // sprites pré-calibrés à la taille d'écran
-        headC = null; sprite = null;
-        if (head) {
-          headC = d.createElement('canvas'); headC.width = Math.round(HEAD.w * k * D); headC.height = Math.round(HEAD.h * k * D);
-          const hc = headC.getContext('2d'); hc.imageSmoothingQuality = 'high'; hc.drawImage(head, 0, 0, headC.width, headC.height);
-          if (CUTOUT) {
-            const sx = headC.width / HEAD.w, sy = headC.height / HEAD.h;
-            hc.globalCompositeOperation = 'destination-in';
-            hc.beginPath(); hc.moveTo(OUTLINE[0] * sx, OUTLINE[1] * sy);
-            for (let i = 2; i < OUTLINE.length; i += 2) hc.lineTo(OUTLINE[i] * sx, OUTLINE[i + 1] * sy);
-            hc.closePath(); hc.fillStyle = '#000'; hc.fill();
-            hc.drawImage(shoulderFade(), 0, 0, headC.width, headC.height);
-            hc.globalCompositeOperation = 'source-over';
-          }
-        }
-        if (helm) {
-          spad = 70; sprite = d.createElement('canvas'); sprite.width = Math.round((hw + spad * 2) * D); sprite.height = Math.round((hh + spad * 2) * D);
-          const sc = sprite.getContext('2d'); sc.imageSmoothingQuality = 'high';
-          sc.shadowColor = 'rgba(12,22,70,.38)'; sc.shadowBlur = 38 * D; sc.shadowOffsetY = 26 * D;
-          sc.drawImage(helm, spad * D, spad * D, hw * D, hh * D);
-        }
-        topo.size(W, H, Math.min(D, 1.25)); topo.draw(performance.now());
-      }
-
-      function splat(x, y, R, amt) {
-        const cx = x / CELL, cy = y / CELL, rr = R / CELL;
-        const x0 = Math.max(0, Math.floor(cx - 2 * rr)), x1 = Math.min(gw - 1, Math.ceil(cx + 2 * rr));
-        const y0 = Math.max(0, Math.floor(cy - 2 * rr)), y1 = Math.min(gh - 1, Math.ceil(cy + 2 * rr));
-        const inv = 63.75 / (rr * rr);
-        for (let j = y0; j <= y1; j++) { const dy = j - cy, dy2 = dy * dy, row = j * gw; for (let i = x0; i <= x1; i++) { const dx = i - cx, d2 = (dx * dx + dy2) * inv; if (d2 >= 255) continue; const id = row + i, v = f[id] + KER[d2 | 0] * amt; f[id] = v > FMAX ? FMAX : v; } }
-        active = true; if (y0 < r0) r0 = y0; if (y1 > r1) r1 = y1;
-      }
-      function paintTo(x, y) {
-        if (!last) last = { x, y };
-        const dx = x - last.x, dy = y - last.y, dist = Math.hypot(dx, dy), step = Math.max(8, baseR * .3), n = Math.min(40, Math.ceil(dist / step));
-        const R = baseR * (1 + Math.min(dist / 90, 1) * .45);
-        for (let s = 1; s <= n; s++) { const t = s / n; splat(last.x + dx * t, last.y + dy * t, R, .5); }
-        last.x = x; last.y = y;
-      }
-
-      function ghost(now) {
-        const t = now / 1000, fx = ox + FACE.x * k, fy = oy + FACE.y * k;
-        return { x: fx + hw * .38 * Math.sin(t * .85) + hw * .06 * Math.sin(t * 2.3), y: fy + hh * .26 * Math.sin(t * 1.35 + .8) + hh * .05 * Math.sin(t * 2.9) };
-      }
-
-      function update(dt, now) {
-        if (!headC && !sprite) return;
-        const sm = 1 - Math.pow(.001, dt);
-        manual = lerp(manual, manualT, 1 - Math.pow(.004, dt));
-        const lift = Math.max(scrollP, manual);
-        const idle = now - lastMove > 2300;
-        let mode = 0, tx = 0, ty = 0;                                         // 1 = pointeur, 2 = fantôme
-        if (P.inside && !idle) { mode = 1; tx = P.x; ty = P.y; paintTo(tx, ty); if (now - lastMove < 450) splat(tx, ty, baseR * .9, .06); }
-        else if (!reduce && introT0 !== null && now - introT0 > 1300 && lift < .5) { mode = 2; const g = ghost(now); tx = g.x; ty = g.y; paintTo(tx, ty); if (Math.sin(now / 1000 * 1.35 + .8) > .2) splat(tx, ty, baseR * .8, .035); }
-        if (mode !== curMode) { curMode = mode; last = null; }
-        if (mode) { tp.x = clamp(tx / W - .5, -.5, .5) * 2; tp.y = clamp(ty / H - .5, -.5, .5) * 2; if (B.x < -9000) { B.x = tx; B.y = ty; } B.x = lerp(B.x, tx, .25); B.y = lerp(B.y, ty, .25); }
-        else { tp.x = 0; tp.y = 0; }
-        B.s = lerp(B.s, mode ? (mode === 1 ? 1 : .55) : 0, sm);
-        par.x = lerp(par.x, reduce ? 0 : tp.x, sm * .7); par.y = lerp(par.y, reduce ? 0 : tp.y, sm * .7);
-
-        // champ : décroissance + alphas
-        if (active) {
-          const dec = Math.pow(.987, dt * 60); let mx = 0, n0 = gh, n1 = -1;
-          const a = Math.max(0, r0), b = Math.min(gh - 1, r1);
-          for (let j = a; j <= b; j++) {
-            let any = false;
-            for (let i = j * gw, e = i + gw; i < e; i++) {
-              let v = f[i];
-              if (v > 0) { v *= dec; if (v < .012) v = 0; f[i] = v; if (v > mx) mx = v; any = true; }
-              const q = Math.min(255, (v * 160) | 0), o = i * 4 + 3;
-              dA[o] = LA[q]; dS[o] = LS[q]; dB[o] = LB[q];
-            }
-            if (any) { if (j < n0) n0 = j; n1 = j; }
-          }
-          const hgt = b - a + 1;
-          if (hgt > 0) { xA.putImageData(iA, 0, 0, 0, a, gw, hgt); xS.putImageData(iS, 0, 0, 0, a, gw, hgt); xB.putImageData(iB, 0, 0, 0, a, gw, hgt); }
-          r0 = n0; r1 = n1;
-          if (mx === 0) active = false;
-        }
-      }
-
-      function draw(now) {
-        const lift = Math.max(scrollP, manual), Lf = lift * lift * (3 - 2 * lift);
-        let e = 1; if (introT0 !== null && !reduce) e = easeBack(clamp((now - introT0) / 1500, 0, 1)); else if (introT0 === null) e = 0;
-        ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
-        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-        if (introT0 === null || (!headC && !sprite)) return;
-        const fadeIn = clamp((now - introT0) / 500, 0, 1);
-        ctx.globalAlpha = reduce ? 1 : fadeIn;
-        if (headC) ctx.drawImage(headC, 0, 0, headC.width, headC.height, ox + par.x * 6, oy + par.y * 4, HEAD.w * k, HEAD.h * k);
-        ctx.globalAlpha = 1;
-        if (active) {
-          ctx.globalAlpha = 1 - sstep(.04, .3, Lf);                     // plus d'ombre ni de tache une fois le casque retiré
-          ctx.globalCompositeOperation = 'source-atop'; ctx.drawImage(cS, 0, 0, gw, gh, 0, 0, gw * CELL, gh * CELL);   // ombre portée du casque, uniquement sur le portrait
-          ctx.globalCompositeOperation = 'destination-over'; ctx.drawImage(cB, 0, 0, gw, gh, -28 - par.x * 12, 20 - par.y * 8, gw * CELL, gh * CELL); // tache pâle derrière
-          ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-        }
-
-        const dy = -Lf * H * .9 - (1 - e) * H * .95 + par.y * 10, dx = par.x * 16 + Lf * W * .03;
-        if (!sprite || hy + dy + hh * .5 < -hh || Lf > .985) return;     // pas de casque, ou casque sorti du cadre
-        const rot = -Lf * .32 + (1 - e) * .12 + par.x * .022, sc = 1 + Lf * .12, cx = hx + hw / 2, cy = hy + hh * .55;
-        lc.setTransform(D, 0, 0, D, 0, 0); lc.clearRect(0, 0, W, H);
-        lc.save(); lc.translate(cx + dx, cy + dy); lc.rotate(rot); lc.scale(sc, sc); lc.translate(-cx, -cy);
-        lc.drawImage(sprite, 0, 0, sprite.width, sprite.height, hx - spad, hy - spad, hw + spad * 2, hh + spad * 2);
-        lc.restore();
-        if (active) { lc.globalCompositeOperation = 'destination-out'; lc.imageSmoothingEnabled = true; lc.imageSmoothingQuality = 'high'; lc.drawImage(cA, 0, 0, gw, gh, 0, 0, gw * CELL, gh * CELL); lc.globalCompositeOperation = 'source-over'; }
-        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - sstep(.72, .98, Lf); ctx.drawImage(lay, 0, 0); ctx.globalAlpha = 1;
-      }
-
-      function frame(now) {
-        if (!running) return;
-        requestAnimationFrame(frame);
-        const dt = Math.min(.05, (now - prev) / 1000 || .016); prev = now;
-        update(dt, now); draw(now);
-        if (!reduce && (frameN++ % 3) === 0) topo.draw(now);
-      }
-      const start = () => { if (running || !visible || d.hidden) return; running = true; prev = performance.now(); requestAnimationFrame(frame); };
-      const stop = () => { running = false; };
-
-      layout(true);
-      new ResizeObserver(() => layout(false)).observe(hero);
-      new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(hero);
-      d.addEventListener('visibilitychange', () => d.hidden ? stop() : start());
-
-      const rel = e => { const b = hero.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-      hero.addEventListener('pointermove', e => { [P.x, P.y] = rel(e); P.inside = true; lastMove = performance.now(); });
-      hero.addEventListener('pointerdown', e => { [P.x, P.y] = rel(e); P.inside = true; lastMove = performance.now(); last = null; splat(P.x, P.y, baseR * 1.7, 1.1); });
-      hero.addEventListener('pointerleave', () => { P.inside = false; last = null; });
-
-      const btn = $('#helmetBtn'), lbl = $('#helmetLbl');
-      btn.addEventListener('click', () => {
-        manualT = manualT ? 0 : 1; btn.setAttribute('aria-pressed', manualT ? 'true' : 'false');
-        lbl.textContent = manualT ? 'Remettre le casque' : 'Retirer le casque';
-        btn.querySelector('svg').style.transform = manualT ? 'rotate(180deg)' : '';
-      });
-      if (reduce) { manual = 0; }
-
-      start();
-      return {
-        startIntro() { introT0 = performance.now(); if (reduce) introT0 -= 5000; },
-        layout
-      };
-    }
-
-    /* =============== orchestration : départ F1 → images → scène =============== */
-    const lights = $('#lights');
-    const lightsDone = new Promise(res => {
-      if (!lights || !r.classList.contains('intro')) { res(); return; }
-      const dots = $$('.lt i', lights); let i = 0, over = false; const timers = [];
-      const finish = () => {
-        if (over) return; over = true; timers.forEach(clearTimeout);
-        dots.forEach(x => x.classList.remove('on')); lights.classList.add('go');
-        try { sessionStorage.setItem('ods-intro', '1'); } catch (e) {}
-        setTimeout(() => { lights.remove(); r.classList.remove('intro'); }, 900); res();
-      };
-      lights.addEventListener('click', finish); addEventListener('keydown', finish, { once: true });
-      const step = () => { if (over) return; if (i < dots.length) { dots[i++].classList.add('on'); timers.push(setTimeout(step, 230)); } else timers.push(setTimeout(finish, 520)); };
-      timers.push(setTimeout(step, 350));
-    });
-
-    /* chargement tolérant : si une image manque, le reste de la page continue de fonctionner */
-    const BASES = ['images/', '', 'img/', 'assets/images/', 'assets/'];   // dossiers essayés dans l'ordre
-    const tried = {};
-    const loadOne = name => new Promise(done => {
-      let i = 0; const log = tried[name] = [];
-      const next = () => {
-        if (i >= BASES.length) {
-          console.warn('[ODS] Image introuvable : ' + name + '. Dépose-la dans le dossier "images/" à côté de index.html (respecte les majuscules/minuscules), puis recharge avec Ctrl+F5. Ajoute ?debug à l\'adresse pour voir les chemins testés.', log);
-          return done(null);
-        }
-        const url = BASES[i++] + name, im = new Image(); im.decoding = 'async';
-        im.onload = () => { log.push(url + '  OK'); done(im); };
-        im.onerror = () => { log.push(url + '  introuvable'); next(); };
-        im.src = url;
-      };
-      next();
-    });
-    const topoEngine = Topo($('#topo'), { bump: true });
-    setTimeout(() => r.classList.add('go'), 6500);   // filet de sécurité : le texte s'affiche toujours
-
-    Promise.all([loadOne('oscar-portrait.jpeg'), loadOne('helmet-redbull.webp')]).then(([head, helm]) => {
-      if (/[?&]debug/.test(location.search)) {
-        const pre = d.createElement('pre');
-        pre.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:9999;margin:0;max-width:92vw;padding:12px 14px;border-radius:8px;background:rgba(0,0,0,.88);color:#8dffb0;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap';
-        pre.textContent = 'ODS debug — images\n' + Object.entries(tried).map(([n, l]) => n + '\n  ' + l.join('\n  ')).join('\n');
-        d.body.append(pre);
-      }
-      if (!head) hero.classList.add('nostage');       // pas de portrait : on garde le texte et les lignes animées
-      const st = Stage(head, helm, topoEngine);
-      d.dispatchEvent(new CustomEvent('ods:images', { detail: { head, helm } }));
-      return lightsDone.then(() => { r.classList.add('go'); if (head || helm) st.startIntro(); });
-    });
-
-    /* bloc contact : lignes topographiques + casque qui flotte (quand l'image est disponible) */
-    const cvTopo2 = $('#topo2');
-    if (cvTopo2 && cw) {
-      const t2 = Topo(cvTopo2, { seed: 7.3 });
-      const fit = () => { const b = cw.getBoundingClientRect(); t2.size(Math.round(b.width), Math.round(b.height), Math.min(devicePixelRatio || 1, 1.25)); t2.draw(0); };
-      new ResizeObserver(fit).observe(cw); fit();
-    }
-    d.addEventListener('ods:images', e => {
-      const { head, helm } = e.detail;
-      if (!head || !helm) { const btn = $('#helmetBtn'); if (btn) btn.hidden = true; }
-      if (helm && fh) { $('img', fh).src = helm.src; fh.hidden = false; onScroll(); }
-    });
-  })();
+    if(textElement) type();
   </script>
+<script>
+(function(){
+const d=document,r=d.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{const t=localStorage.getItem('ods-theme');if(t)r.dataset.theme=t}catch(e){}
+d.addEventListener('DOMContentLoaded',()=>{
+ const bar=d.createElement('div');bar.id='progress';d.body.append(bar);
+ const up=d.createElement('button');up.id='totop';up.setAttribute('aria-label','Retour en haut');up.textContent='↑';up.onclick=()=>scrollTo({top:0,behavior:rm?'auto':'smooth'});d.body.append(up);
+ addEventListener('scroll',()=>{const h=r.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';up.classList.toggle('show',scrollY>600)},{passive:true});
+ const nav=d.querySelector('.ods-nav'),bg=d.querySelector('.ods-burger');
+ bg&&bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+ const here=location.pathname.split('/').pop()||'index.html';
+ d.querySelectorAll('.ods-nav a').forEach(a=>{if(a.getAttribute('href')===here)a.classList.add('on')});
+ const th=d.getElementById('theme');
+ th&&th.addEventListener('click',()=>{const n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('ods-theme',n)}catch(e){}});
+ if(matchMedia('(pointer:fine)').matches&&!rm){const g=d.createElement('div');g.id='glow';d.body.append(g);addEventListener('mousemove',e=>{g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`})}
+ // filtres projets
+ d.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  d.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  d.querySelectorAll('.project-card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&!c.dataset.cat.split(' ').includes(b.dataset.f)))}));
+ // copie e-mail
+ const cp=d.getElementById('copyMail');
+ cp&&cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(cp.dataset.mail);cp.textContent='Adresse copiée ✓'}catch(e){cp.textContent=cp.dataset.mail}setTimeout(()=>cp.textContent="Copier l'e-mail",2200)});
+ // apparition des sections accueil
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity=1;e.target.style.transform='none';io.unobserve(e.target)}}),{threshold:.1});
+ d.querySelectorAll('.sec .card,.sec .timeline').forEach(el=>{if(rm)return;el.style.cssText='opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s';io.observe(el)});
+ // lightbox certifications (bouton Fermer, Échap, clic sur le fond)
+ const lb=d.getElementById('lightbox'),lbImg=d.getElementById('lightbox-img'),lbCap=d.getElementById('lightbox-caption'),lbClose=d.getElementById('lightbox-close');
+ let lastFocus=null;
+ const openLb=a=>{
+  lastFocus=a;
+  const im=a.querySelector('img');
+  lbImg.src=a.getAttribute('href');
+  lbImg.alt=im?im.alt:'';
+  lbCap.textContent=a.dataset.title||'';
+  lb.classList.add('active');lb.setAttribute('aria-hidden','false');
+  d.body.style.overflow='hidden';
+  lbClose.focus();
+ };
+ const closeLb=()=>{
+  lb.classList.remove('active');lb.setAttribute('aria-hidden','true');
+  d.body.style.overflow='';
+  lastFocus&&lastFocus.focus();
+ };
+ d.querySelectorAll('.cert').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openLb(a)}));
+ lbClose.addEventListener('click',closeLb);
+ lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+ d.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('active'))closeLb()});
+ // canvas hero léger (desktop seulement)
+ const cv=d.getElementById('hero-canvas');
+ if(cv&&!rm&&innerWidth>880){const c=cv.getContext('2d');let m={x:-999,y:-999},W,H;
+  const rs=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight};rs();addEventListener('resize',rs);
+  cv.parentElement.addEventListener('mousemove',e=>{const b=cv.getBoundingClientRect();m={x:e.clientX-b.left,y:e.clientY-b.top}});
+  (function f(){c.clearRect(0,0,W,H);for(let x=20;x<W;x+=36)for(let y=20;y<H;y+=36){const k=Math.max(0,1-Math.hypot(x-m.x,y-m.y)/160);c.fillStyle=`rgba(154,147,255,${.12+k*.8})`;c.beginPath();c.arc(x,y,1+k*2.4,0,7);c.fill()}requestAnimationFrame(f)})()}
+});})();
+</script>
 </body>
 </html>
