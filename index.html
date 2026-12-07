@@ -197,6 +197,59 @@
     .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
     .reveal.in{opacity:1;transform:none}
 
+
+    [hidden]{display:none!important}
+
+    /* chiffres clés */
+    .stats{max-width:1240px;margin:0 auto;padding:84px 4vw 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+    .stat{display:flex;flex-direction:column;gap:14px;padding:6px 26px 6px 0}
+    .stat + .stat{padding-left:28px;border-left:1px solid var(--line)}
+    .stat b{display:block;font:800 clamp(54px,7.2vw,112px)/.92 var(--f-ui);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+    .stat b small{font:inherit;font-size:.5em;color:var(--rb-red);letter-spacing:0;margin-right:.04em;vertical-align:.52em}
+    .stat b i{font-style:normal}
+    .stat span{font:600 12px/1.55 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);max-width:230px}
+
+    /* titres : accent serif italique rouge, comme le nom du hero */
+    .sec h2 em{font-style:italic;color:var(--rb-red)}
+
+    /* cartes : halo qui suit le curseur + numéro */
+    .card{position:relative;overflow:hidden}
+    .card>*{position:relative}
+    .card::before{content:'';position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(224,18,60,.16),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+    .card:hover::before{opacity:1}
+    .cards.num{counter-reset:c}
+    .cards.num .card{counter-increment:c}
+    .cards.num .card::after{content:counter(c,decimal-leading-zero);position:absolute;top:26px;right:26px;font:700 12px var(--f-ui);letter-spacing:.16em;color:var(--rb-red)}
+    .badges span{transition:border-color .25s,color .25s,transform .25s}
+    .badges span:hover{border-color:var(--rb-red);color:var(--rb-red);transform:translateY(-2px)}
+    .cert img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+    .cert:hover img{transform:scale(1.04)}
+
+    /* timeline : le trait rouge se dessine au scroll */
+    .timeline{position:relative;border-left:0;padding-left:36px}
+    .timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line)}
+    .timeline::after{content:'';position:absolute;left:0;top:8px;width:2px;height:calc((100% - 16px)*var(--tp,0));background:var(--rb-red);box-shadow:0 0 14px rgba(224,18,60,.55)}
+    .timeline h3{position:relative}
+    .timeline h3::before{content:'';position:absolute;left:-43px;top:.32em;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--rb-red)}
+    .timeline li::marker{color:var(--rb-red)}
+
+    /* veille */
+    #veille .badges span{font-size:15px;padding:12px 20px}
+    #veille .badges span:last-child{border-color:var(--rb-red);color:var(--rb-red)}
+
+    /* bloc contact : retour au « studio » clair du hero, avec le casque qui flotte */
+    .stage-wrap{position:relative;overflow:hidden;isolation:isolate;color:var(--ink);--fg:var(--ink);--muted:var(--ink-2);--line:rgba(14,20,50,.16);--card:#fff;
+      background:radial-gradient(110% 90% at 72% 40%,#f6f6f2 0%,var(--stage) 55%,var(--stage-2) 100%)}
+    .stage-wrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .stage-wrap .sec{position:relative;z-index:2;border-top:0;padding-block:130px}
+    .fh{position:absolute;z-index:1;top:50%;right:max(3vw,calc(50% - 600px));width:clamp(230px,29vw,430px);pointer-events:none;transform:translateY(calc(-50% + var(--hy,0px))) rotate(var(--hr,-8deg))}
+    .fh img{width:100%;height:auto;filter:drop-shadow(0 34px 40px rgba(12,22,70,.32));animation:bob 6s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-16px)}}
+    .bigmail{display:inline-flex;align-items:baseline;gap:.35em;font:800 clamp(24px,4.4vw,60px)/1.05 var(--f-ui);letter-spacing:-.035em;color:var(--ink);margin:0 0 40px;padding-bottom:6px;border-bottom:3px solid var(--rb-red);word-break:break-all;transition:color .25s}
+    .bigmail span{font-size:.7em;transition:transform .3s}
+    .bigmail:hover{color:var(--rb-red)}
+    .bigmail:hover span{transform:translate(6px,-6px)}
+
     /* ---------- responsive ---------- */
     @media (max-width:1180px){ .ods-nav{gap:14px} .ods-nav a,.ods-nav button{font-size:11.5px;letter-spacing:.08em} }
     @media (max-width:980px){
@@ -217,13 +270,18 @@
       .hr-top{display:none}
       .hr-bottom{align-items:flex-start;text-align:left;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-self:stretch;gap:16px;margin-top:6px}
       .timeline ul{columns:1}
+      .stats{grid-template-columns:1fr 1fr;row-gap:34px;padding-top:60px}
+      .stat,.stat + .stat{padding:0 10px 0 0;border-left:0}
+      .stat:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
+      .stage-wrap .sec{padding-block:90px 300px}
+      .fh{top:auto;bottom:-20px;right:-10vw;width:62vw;transform:rotate(var(--hr,-8deg))}
       footer{flex-direction:column;align-items:center;text-align:center}
       .footer-links{align-items:center}
     }
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0ms!important}
-      .mq-track,.dispo i,#typing-text{animation:none!important}
+      .mq-track,.dispo i,#typing-text,.fh img{animation:none!important}
       .reveal{opacity:1;transform:none}
     }
   </style>
@@ -295,7 +353,6 @@
           </div>
         </div>
       </div>
-      <noscript><img src="images/oscar-portrait.jpeg" alt="Portrait d'Oscar Da Silva" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,70vw);z-index:1"></noscript>
     </section>
 
     <div class="marquee" aria-hidden="true">
@@ -305,9 +362,16 @@
       </div>
     </div>
 
-    <section class="sec" id="competences"><p class="eyebrow">01 — Savoir-faire</p><h2>Compétences techniques</h2><p class="sub">Chaque technologie indique où je l'ai réellement pratiquée.</p>
+    <section class="stats" aria-label="Chiffres clés">
+      <div class="stat"><b data-to="2">2</b><span>mois de stage chez Digiactif</span></div>
+      <div class="stat"><b data-to="5">5</b><span>pôles de compétences</span></div>
+      <div class="stat"><b data-to="3">3</b><span>certifications</span></div>
+      <div class="stat" id="stat-cd"><b><small>J−</small><i data-to="77">77</i></b><span>avant mon départ en stage, le 22 février 2027</span></div>
+    </section>
+
+    <section class="sec" id="competences"><p class="eyebrow">01 — Savoir-faire</p><h2>Compétences <em>techniques</em></h2><p class="sub">Chaque technologie indique où je l'ai réellement pratiquée.</p>
       <div class="legend"><span><i class="dot s"></i>Pratiqué en stage (Digiactif)</span><span><i class="dot u"></i>Utilisé en projet universitaire</span><span><i class="dot l"></i>En apprentissage</span></div>
-      <div class="cards">
+      <div class="cards num">
         <article class="card"><h3>Front-End</h3><small>Interfaces et intégration</small><div class="badges"><span><i class="dot s"></i>HTML5</span><span><i class="dot s"></i>CSS3</span><span><i class="dot s"></i>JavaScript</span><span><i class="dot s"></i>Responsive Design</span><span><i class="dot s"></i>Animations CSS</span><span><i class="dot s"></i>Intégration de maquettes</span><span><i class="dot u"></i>Figma</span><span><i class="dot l"></i>React</span></div></article>
         <article class="card"><h3>Back-End et intégration</h3><small>Logique applicative et données</small><div class="badges"><span><i class="dot u"></i>PHP</span><span><i class="dot u"></i>SQL</span><span><i class="dot s"></i>Formulaires HubSpot en JavaScript</span><span><i class="dot s"></i>Fichiers et templates du thème</span><span><i class="dot l"></i>API externes</span></div></article>
         <article class="card"><h3>CMS et e-commerce</h3><small>Personnalisation de sites existants</small><div class="badges"><span><i class="dot s"></i>WordPress</span><span><i class="dot s"></i>PrestaShop</span><span><i class="dot s"></i>Smarty</span><span><i class="dot s"></i>HubSpot</span><span><i class="dot s"></i>Thèmes et pages personnalisées</span></div></article>
@@ -316,19 +380,19 @@
       </div>
     </section>
 
-    <section class="sec" id="experience"><p class="eyebrow">02 — Parcours</p><h2>Expérience professionnelle</h2><p class="sub">Un stage de deux mois dans une agence digitale normande.</p>
+    <section class="sec" id="experience"><p class="eyebrow">02 — Parcours</p><h2>Expérience <em>professionnelle</em></h2><p class="sub">Un stage de deux mois dans une agence digitale normande.</p>
       <div class="timeline"><h3>Digiactif — Stage en développement web</h3><p class="when">Avril à juin 2026 · deux mois</p><ul><li>Refonte de sites WordPress</li><li>Développement de pages PrestaShop</li><li>Intégration HTML/CSS</li><li>JavaScript</li><li>Smarty</li><li>HubSpot</li><li>Audits techniques et SEO</li><li>Travail sur maquettes et cahiers des charges</li></ul></div>
       <p style="margin-top:34px"><a class="cta" href="projets.html">Voir les projets associés</a></p>
     </section>
 
-    <section class="sec" id="formation"><p class="eyebrow">03 — Études</p><h2>Formation</h2>
+    <section class="sec" id="formation"><p class="eyebrow">03 — Études</p><h2><em>Formation</em></h2>
       <div class="cards">
         <article class="card"><h3>BUT 3 MMI — Parcours Développement</h3><small>IUT de Rouen Normandie, campus d'Elbeuf</small><div class="badges"><span><i class="dot u"></i>Développement web</span><span><i class="dot u"></i>Intégration</span><span><i class="dot u"></i>Audiovisuel</span><span><i class="dot u"></i>UX/UI</span></div></article>
         <article class="card"><h3>Bac STI2D</h3><small>ITEC et SIN</small><div class="badges"><span><i class="dot u"></i>Technique</span><span><i class="dot u"></i>Innovation</span></div></article>
       </div>
     </section>
 
-    <section class="sec" id="certifications"><p class="eyebrow">04 — Preuves</p><h2>Certifications</h2><p class="sub">Cliquez sur un certificat pour l'ouvrir en grand.</p>
+    <section class="sec" id="certifications"><p class="eyebrow">04 — Preuves</p><h2><em>Certifications</em></h2><p class="sub">Cliquez sur un certificat pour l'ouvrir en grand.</p>
       <div class="cards">
         <a class="card cert" href="images/certificat1.png" data-title="Refonte de sites WordPress - Digiactif"><img loading="lazy" src="images/certificat1.png" alt="Refonte de sites WordPress - Digiactif"><h3>Refonte de sites WordPress - Digiactif</h3></a>
         <a class="card cert" href="images/certificat2.png" data-title="Formation Prestashop - Digiactif"><img loading="lazy" src="images/certificat2.png" alt="Formation Prestashop - Digiactif"><h3>Formation Prestashop - Digiactif</h3></a>
@@ -336,13 +400,18 @@
       </div>
     </section>
 
-    <section class="sec" id="veille"><p class="eyebrow">05 — Curiosités</p><h2>Veille et centres d'intérêt</h2>
+    <section class="sec" id="veille"><p class="eyebrow">05 — Curiosités</p><h2>Veille et <em>centres d'intérêt</em></h2>
       <div class="badges"><span>Développement web</span><span>Nouvelles technologies</span><span>Intelligence artificielle</span><span>UX/UI Design</span><span>E-commerce</span><span>Culture numérique</span><span>Sport automobile et Formule 1</span></div>
     </section>
 
-    <section class="sec" id="contact-rapide"><p class="eyebrow">06 — Contact</p><h2>Travaillons ensemble</h2><p class="sub">Je recherche un stage en développement web / Full-Stack à partir du 22 février 2027, ainsi qu'une alternance.</p>
-      <div class="contact-row"><a class="cta solid" href="contact.html">Me contacter</a><a class="cta" target="_blank" rel="noopener" href="https://www.linkedin.com/in/oscar-da-silva-3b440b284/">LinkedIn</a><a class="cta" target="_blank" rel="noopener" href="https://github.com/oscar2223">GitHub</a><a class="cta" href="oscar_dasv_cv.pdf">Télécharger mon CV</a></div>
-    </section>
+    <div class="stage-wrap" id="contact-wrap">
+      <canvas id="topo2" aria-hidden="true"></canvas>
+      <div class="fh" aria-hidden="true" hidden><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+      <section class="sec" id="contact-rapide"><p class="eyebrow">06 — Contact</p><h2>Travaillons <em>ensemble</em></h2><p class="sub">Je recherche un stage en développement web / Full-Stack à partir du 22 février 2027, ainsi qu'une alternance.</p>
+        <a class="bigmail" href="mailto:oscar.dsv4@gmail.com">oscar.dsv4@gmail.com<span aria-hidden="true">↗</span></a>
+        <div class="contact-row"><a class="cta solid" href="contact.html">Me contacter</a><a class="cta" target="_blank" rel="noopener" href="https://www.linkedin.com/in/oscar-da-silva-3b440b284/">LinkedIn</a><a class="cta" target="_blank" rel="noopener" href="https://github.com/oscar2223">GitHub</a><a class="cta" href="oscar_dasv_cv.pdf">Télécharger mon CV</a></div>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -387,6 +456,7 @@
     const here = location.pathname.split('/').pop() || 'index.html';
     $$('.ods-nav a').forEach(a => { if (a.getAttribute('href') === here) a.classList.add('on'); });
 
+    const tl = $('.timeline'), fh = $('.fh'), cw = $('#contact-wrap');
     const bar = $('#progress'), up = $('#totop');
     up.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
     const onScroll = () => {
@@ -398,6 +468,8 @@
       d.body.classList.toggle('past', scrollY > hh - 90);
       scrollP = clamp(scrollY / (hh * 0.8), 0, 1);
       hero.style.setProperty('--sp', scrollP.toFixed(3));
+      if (tl) { const b = tl.getBoundingClientRect(); tl.style.setProperty('--tp', reduce ? 1 : clamp((innerHeight * .72 - b.top) / b.height, 0, 1).toFixed(3)); }
+      if (fh && !fh.hidden) { const b = cw.getBoundingClientRect(), p = clamp((innerHeight - b.top) / (innerHeight + b.height), 0, 1); fh.style.setProperty('--hy', reduce ? '0px' : ((.5 - p) * 160).toFixed(1) + 'px'); fh.style.setProperty('--hr', reduce ? '-8deg' : (-18 + p * 28).toFixed(1) + 'deg'); }
     };
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
@@ -428,12 +500,26 @@
         })();
       }
     }
-    const cd = $('#cd');
-    if (cd) { const n = Math.ceil((new Date(2027, 1, 22) - new Date()) / 864e5); if (n > 0) cd.textContent = 'J−' + n; else cd.remove(); }
+    const dayN = Math.ceil((new Date(2027, 1, 22) - new Date()) / 864e5);
+    const cd = $('#cd'); if (cd) { if (dayN > 0) cd.textContent = 'J−' + dayN; else cd.remove(); }
+    const statCd = $('#stat-cd');
+    if (statCd) { if (dayN > 0) { const i = $('i', statCd); i.dataset.to = dayN; i.textContent = dayN; } else statCd.remove(); }
+
+    /* chiffres clés : décompte à l'apparition */
+    const counters = $$('.stats [data-to]');
+    if (counters.length) {
+      const run = el => { const to = +el.dataset.to; if (reduce) { el.textContent = to; return; } const t0 = performance.now(); (function f(n) { const u = clamp((n - t0) / 1500, 0, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - u, 3))); if (u < 1) requestAnimationFrame(f); })(t0); };
+      if (!reduce) counters.forEach(el => { el.textContent = '0'; });
+      const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('[data-to]', e.target).forEach(run); cio.unobserve(e.target); } }), { threshold: .4 });
+      cio.observe($('.stats'));
+    }
 
     /* =============== apparition au scroll + lightbox =============== */
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    $$('.sec .eyebrow,.sec h2,.sec .sub,.sec .legend,.sec .card,.sec .timeline,.sec>.badges,.sec .contact-row').forEach(el => { if (!reduce) { el.classList.add('reveal'); io.observe(el); } });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('in'); io.unobserve(t); setTimeout(() => { t.classList.remove('reveal', 'in'); t.style.transitionDelay = ''; }, 1500); } }), { threshold: .12 });
+    $$('.sec .eyebrow,.sec h2,.sec .sub,.sec .legend,.sec .card,.sec .timeline,.sec .timeline li,.sec>.badges,.sec .bigmail,.sec .contact-row').forEach(el => { if (!reduce) { el.classList.add('reveal'); io.observe(el); } });
+    $$('.cards').forEach(g => $$('.card', g).forEach((c, i) => { c.style.transitionDelay = (i % 3) * 90 + 'ms'; }));
+    $$('.timeline li').forEach((li, i) => { li.style.transitionDelay = i * 70 + 'ms'; });
+    $$('.card').forEach(c => c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - b.left) + 'px'); c.style.setProperty('--my', (e.clientY - b.top) + 'px'); }));
 
     const lb = $('#lightbox'), lbImg = $('#lightbox-img'), lbCap = $('#lightbox-caption'), lbClose = $('#lightbox-close');
     let lastFocus = null;
@@ -462,14 +548,14 @@
     const P = { x: -9999, y: -9999, inside: false };          // pointeur réel (px, repère du hero)
     const B = { x: -9999, y: -9999, s: 0 };                  // point d'attraction des lignes (pointeur ou fantôme)
 
-    function Topo(cv) {
+    function Topo(cv, opt = {}) {
       const c = cv.getContext('2d'), S = 20, LV = [];
       for (let i = 0; i < 16; i++) LV.push(.2 + i * .04);
       let W = 0, H = 0, gx = 0, gy = 0, v = null;
       const size = (w, h, dpr) => { W = w; H = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0); gx = Math.ceil(w / S) + 2; gy = Math.ceil(h / S) + 2; v = new Float32Array(gx * gy); };
       const draw = t => {
         if (!v) return;
-        const z = t * 0.00005, k = 1 / 235, sg = 2 * 150 * 150, ps = B.s;
+        const z = t * 0.00005 + (opt.seed || 0), k = 1 / 235, sg = 2 * 150 * 150, ps = opt.bump ? B.s : 0;
         for (let j = 0; j < gy; j++) for (let i = 0; i < gx; i++) {
           const x = i * S, y = j * S; let val = fbm(x * k + 3.1, y * k + 7.7, z);
           if (ps > 0.01) { const dx = x - B.x, dy = y - B.y; val += .26 * ps * Math.exp(-(dx * dx + dy * dy) / sg); }
@@ -513,7 +599,21 @@
     function Stage(head, helm, topo) {
       const cv = $('#stage'), ctx = cv.getContext('2d');
       const lay = d.createElement('canvas'), lc = lay.getContext('2d');
-      const HEAD = { w: head.naturalWidth, h: head.naturalHeight };
+      const HEAD = head ? { w: head.naturalWidth, h: head.naturalHeight } : { w: 728, h: 1001 };
+      /* Un JPEG n'a pas de transparence : le portrait est découpé ici, avec le contour de la silhouette (repère 728 × 1001 px) */
+      const OUTLINE = [495,81,487,80.5,485,83.5,482.5,83.5,470,77.5,467.5,75.5,461,74.5,454.5,70,451.5,70.5,450,70,445,66.5,447,65.5,447,64.5,444.5,63.5,445,66,443.5,67.5,442,67.5,438.5,64.5,434,63,432.5,61.5,432.5,60,433.5,59,437,60,436,59,433.5,59,431,57,426,57.5,424,56.5,419,56,417.5,55,412.5,54.5,411,56,409,56,407.5,55,402,54.5,398,52.5,395.5,53.5,386.5,54.5,385.5,53.5,386.5,52,383.5,52.5,380,54.5,377.5,57.5,375.5,57.5,374.5,60.5,372,62.5,370,61,368,63,365.5,63.5,364,66.5,362.5,68,361,68,358,72.5,355,73,354.5,75.5,352.5,77.5,347,71,342,70,335.5,66,331,66,328,64.5,325,64.5,321.5,63.5,301.5,64.5,296,66.5,293,66.5,289,68.5,285,69,277.5,72,266,74.5,263,76,258,76,250.5,78.5,248.5,78.5,247.5,77.5,248,76,250.5,73.5,248.5,74,247,75.5,240,79,224,91.5,219.5,94,217,96.5,214,97.5,208,102.5,204.5,103.5,200.5,107.5,195,111,192,112,190,114,185.5,116.5,177,124.5,172,130.5,174.5,133,174.5,134.5,172,139.5,171.5,143,172.5,143.5,173.5,142.5,173.5,141,176,138.5,177,138.5,178,139.5,177,142,177.5,144.5,175.5,148,173.5,149.5,171,154.5,170,158.5,165.5,165,164.5,167.5,156,178,156.5,180.5,153.5,191,152.5,193,149,196.5,148.5,198.5,149,201,148,203,142.5,208.5,143.5,213,142.5,222.5,144,230,140.5,234.5,135,236.5,132.5,239.5,132.5,240.5,134.5,242.5,134.5,244.5,128.5,250.5,128.5,256,129.5,258.5,129.5,261,128,263.5,128.5,266.5,131,265.5,133,266.5,135.5,266.5,139,265,141,267,140,269.5,138,271.5,135.5,272.5,131.5,275.5,136.5,275,137.5,276,137.5,280.5,138.5,282,138.5,288.5,140,291,141,296,145,298.5,147,298.5,148.5,300,148.5,302,151,304,152.5,309,154.5,310,158.5,314.5,159,316.5,161.5,319,162,322.5,163.5,324,165.5,330,165.5,332,169,340.5,169,343,167,347,167,351.5,169.5,359,173,385.5,178.5,395.5,182.5,405,185,413.5,185,415.5,188,424.5,194,438,195.5,444,198.5,449,205,454.5,211,456.5,213.5,459,214.5,469,217,474.5,218,482,219.5,485,220.5,491.5,222,494,222,495.5,224,498,224.5,503.5,226,505.5,226,507,231.5,520.5,233,526.5,235,529,237.5,535,237.5,536.5,240,540,239.5,541.5,241,543.5,242.5,544,244.5,546,245,549,247,550.5,248.5,554.5,252,558,252,559.5,254,561,254.5,563.5,257,567.5,259.5,568.5,261,570,261.5,573.5,263.5,574,265,575.5,265,577.5,267,578,270.5,583.5,274.5,587,275.5,589,276,594.5,277,596.5,276.5,599,277,605.5,275,608,274,611,262,625.5,258,633,255,636.5,244.5,640.5,230.5,650,226,654.5,221,657.5,218.5,657,196.5,665,193.5,667,193.5,669,188,674,184.5,675,177,682,174,681.5,171.5,684,169,683.5,167,684,157.5,694.5,154,696,150.5,699,147.5,699.5,144,703,142,702.5,138.5,705.5,136.5,705.5,134,707,131.5,706,125,712,125,713,122.5,716,121.5,715,122.5,712.5,106,732.5,104,737,104,739.5,101,742,100,745,98,747,94,755,94,757,91.5,760,89,760.5,87.5,763.5,85,766,82.5,767,81,768.5,75.5,779.5,75.5,782.5,73,786,69,800.5,67.5,802.5,66.5,803,65,802.5,61,808.5,60.5,815.5,57.5,823,57.5,830.5,58,831,56,836,54,838,55,844,51.5,851.5,51.5,853,53,854.5,53,855.5,50,861.5,49,866,44.5,873.5,45,877.5,44.5,880,42,883.5,42,885.5,39,894,37,895.5,34,893.5,32,896.5,31,900,31,904,29,912,29.5,914.5,29,918.5,30,925,31,926,30.5,944.5,31,945,31,957.5,32,967,31,969,30.5,976,28.5,983,29,1000.5,727.5,1000.5,727.5,663.5,721.5,663.5,720.5,664.5,709.5,664.5,708.5,665.5,697.5,665.5,696.5,666.5,688,666.5,687,665.5,682,665.5,681,664.5,676,664.5,675,663.5,670,663.5,669,662.5,664,662.5,663,661.5,660,661.5,649,652.5,646,646.5,646,644.5,644,641.5,644,638.5,643,637,635,634.5,631,634.5,626,633,612.5,631.5,603,627,597.5,625.5,590.5,621.5,584.5,620.5,577,615,574,612,572,606,571,593.5,568.5,584.5,565.5,579.5,561,574.5,557.5,565,556,563.5,554,559.5,551.5,556.5,546.5,553.5,541,547,539.5,547.5,539,548.5,538.5,563,537,564.5,521.5,564.5,520,563,520,539.5,519,536.5,522,531,522,528,524,524.5,524,523,527.5,518.5,528,514.5,533,503.5,533,501,538.5,488,539,484.5,540.5,482.5,541,478,544,471.5,544,468.5,545,467,546,461,547,459.5,547,457,548.5,452,548,451,554,445,560,436,560.5,427,563,420,563.5,414.5,566,407,567,397.5,569.5,392.5,571.5,385,573.5,382,577,373.5,580,361,580,356,581,354,581,342,582,338.5,582.5,324.5,584,320.5,585.5,311.5,587.5,309.5,589,305.5,589,301.5,592,298.5,592,295.5,593.5,293,594.5,289,594,286,598,281,601,279,601,278,603.5,275.5,604,273.5,607,270.5,608.5,266,611,263.5,611,262,612.5,260,614,254.5,609,249,609,246,608,244,608,241.5,609.5,238,609,229.5,607,222,603,216,598.5,212,598,209,596,207,596,205.5,592.5,202.5,590.5,202.5,589.5,201.5,590.5,197.5,587.5,192.5,587.5,190.5,590.5,185.5,590.5,184,587,184,584.5,181.5,583.5,178.5,580.5,175.5,580.5,173.5,578,169.5,578,168,570.5,159,569,155.5,567,154.5,563,150.5,561,146.5,554.5,139.5,554,137.5,549,133.5,545.5,134,541.5,129.5,540,125.5,537.5,124,526.5,120,522,119.5,515.5,113.5,507,108.5,500,102,495,95.5,495,94.5,497,93,494,88.5,495,85,494.5,84.5];
+      const CUTOUT = !!head && /\.jpe?g(\?|#|$)/i.test(head.src);
+      let fadeC = null;
+      const shoulderFade = () => {            // fondu de l'épaule droite (coupée par le cadre de la photo)
+        if (fadeC) return fadeC;
+        const w = 128, h = 256, c = d.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d'), id = x.createImageData(w, h);
+        for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+          const fr = sstep(0, 1, clamp((1 - i / (w - 1)) / .2, 0, 1)), ramp = clamp((j / (h - 1) * 1001 - 520) / 120, 0, 1);
+          id.data[(j * w + i) * 4 + 3] = Math.round(255 * (1 - (1 - fr) * ramp));
+        }
+        x.putImageData(id, 0, 0); return (fadeC = c);
+      };
       const FACE = { x: 375, y: 350 };                       // centre des yeux dans l'image de la tête
       const HELM = { x: 90, y: -32, w: 570, h: 744 };        // position du casque dans le repère de l'image de la tête
       const CELL = 4, FMAX = 2;
@@ -547,7 +647,7 @@
         ox = W / 2 - FACE.x * k;
         if (mobile) { const hc = $('.hc'); oy = hc.offsetTop + hc.offsetParent.offsetTop - HELM.y * k; }
         else oy = H - HEAD.h * k + 7;
-        hx = ox + HELM.x * k; hy = oy + HELM.y * k; hw = HELM.w * k; hh = HELM.h * k;
+        hx = ox + HELM.x * k; hy = oy + HELM.y * k; hw = HELM.w * k; hh = hw * (helm ? helm.naturalHeight / helm.naturalWidth : HELM.h / HELM.w);
         baseR = clamp(hw * .2, 44, 150);
 
         // champ du masque
@@ -557,12 +657,26 @@
         dA = iA.data; dS = iS.data; dB = iB.data;
 
         // sprites pré-calibrés à la taille d'écran
-        headC = d.createElement('canvas'); headC.width = Math.round(HEAD.w * k * D); headC.height = Math.round(HEAD.h * k * D);
-        const hc = headC.getContext('2d'); hc.imageSmoothingQuality = 'high'; hc.drawImage(head, 0, 0, headC.width, headC.height);
-        spad = 70; sprite = d.createElement('canvas'); sprite.width = Math.round((hw + spad * 2) * D); sprite.height = Math.round((hh + spad * 2) * D);
-        const sc = sprite.getContext('2d'); sc.imageSmoothingQuality = 'high';
-        sc.shadowColor = 'rgba(12,22,70,.38)'; sc.shadowBlur = 38 * D; sc.shadowOffsetY = 26 * D;
-        sc.drawImage(helm, spad * D, spad * D, hw * D, hh * D);
+        headC = null; sprite = null;
+        if (head) {
+          headC = d.createElement('canvas'); headC.width = Math.round(HEAD.w * k * D); headC.height = Math.round(HEAD.h * k * D);
+          const hc = headC.getContext('2d'); hc.imageSmoothingQuality = 'high'; hc.drawImage(head, 0, 0, headC.width, headC.height);
+          if (CUTOUT) {
+            const sx = headC.width / HEAD.w, sy = headC.height / HEAD.h;
+            hc.globalCompositeOperation = 'destination-in';
+            hc.beginPath(); hc.moveTo(OUTLINE[0] * sx, OUTLINE[1] * sy);
+            for (let i = 2; i < OUTLINE.length; i += 2) hc.lineTo(OUTLINE[i] * sx, OUTLINE[i + 1] * sy);
+            hc.closePath(); hc.fillStyle = '#000'; hc.fill();
+            hc.drawImage(shoulderFade(), 0, 0, headC.width, headC.height);
+            hc.globalCompositeOperation = 'source-over';
+          }
+        }
+        if (helm) {
+          spad = 70; sprite = d.createElement('canvas'); sprite.width = Math.round((hw + spad * 2) * D); sprite.height = Math.round((hh + spad * 2) * D);
+          const sc = sprite.getContext('2d'); sc.imageSmoothingQuality = 'high';
+          sc.shadowColor = 'rgba(12,22,70,.38)'; sc.shadowBlur = 38 * D; sc.shadowOffsetY = 26 * D;
+          sc.drawImage(helm, spad * D, spad * D, hw * D, hh * D);
+        }
         topo.size(W, H, Math.min(D, 1.25)); topo.draw(performance.now());
       }
 
@@ -588,6 +702,7 @@
       }
 
       function update(dt, now) {
+        if (!headC && !sprite) return;
         const sm = 1 - Math.pow(.001, dt);
         manual = lerp(manual, manualT, 1 - Math.pow(.004, dt));
         const lift = Math.max(scrollP, manual);
@@ -627,10 +742,10 @@
         let e = 1; if (introT0 !== null && !reduce) e = easeBack(clamp((now - introT0) / 1500, 0, 1)); else if (introT0 === null) e = 0;
         ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
         ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-        if (introT0 === null) return;
+        if (introT0 === null || (!headC && !sprite)) return;
         const fadeIn = clamp((now - introT0) / 500, 0, 1);
         ctx.globalAlpha = reduce ? 1 : fadeIn;
-        ctx.drawImage(headC, 0, 0, headC.width, headC.height, ox + par.x * 6, oy + par.y * 4, HEAD.w * k, HEAD.h * k);
+        if (headC) ctx.drawImage(headC, 0, 0, headC.width, headC.height, ox + par.x * 6, oy + par.y * 4, HEAD.w * k, HEAD.h * k);
         ctx.globalAlpha = 1;
         if (active) {
           ctx.globalAlpha = 1 - sstep(.04, .3, Lf);                     // plus d'ombre ni de tache une fois le casque retiré
@@ -640,7 +755,7 @@
         }
 
         const dy = -Lf * H * .9 - (1 - e) * H * .95 + par.y * 10, dx = par.x * 16 + Lf * W * .03;
-        if (hy + dy + hh * .5 < -hh || Lf > .985) return;     // casque sorti du cadre
+        if (!sprite || hy + dy + hh * .5 < -hh || Lf > .985) return;     // pas de casque, ou casque sorti du cadre
         const rot = -Lf * .32 + (1 - e) * .12 + par.x * .022, sc = 1 + Lf * .12, cx = hx + hw / 2, cy = hy + hh * .55;
         lc.setTransform(D, 0, 0, D, 0, 0); lc.clearRect(0, 0, W, H);
         lc.save(); lc.translate(cx + dx, cy + dy); lc.rotate(rot); lc.scale(sc, sc); lc.translate(-cx, -cy);
@@ -701,15 +816,51 @@
       timers.push(setTimeout(step, 350));
     });
 
-    const loadImg = s => new Promise((ok, ko) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => ko(new Error(s)); im.src = s; });
-    const imgs = Promise.all([loadImg('images/oscar-portrait.jpeg'), loadImg('images/helmet-redbull.webp')]);
-    const topoEngine = Topo($('#topo'));
+    /* chargement tolérant : si une image manque, le reste de la page continue de fonctionner */
+    const BASES = ['images/', '', 'img/', 'assets/images/', 'assets/'];   // dossiers essayés dans l'ordre
+    const tried = {};
+    const loadOne = name => new Promise(done => {
+      let i = 0; const log = tried[name] = [];
+      const next = () => {
+        if (i >= BASES.length) {
+          console.warn('[ODS] Image introuvable : ' + name + '. Dépose-la dans le dossier "images/" à côté de index.html (respecte les majuscules/minuscules), puis recharge avec Ctrl+F5. Ajoute ?debug à l\'adresse pour voir les chemins testés.', log);
+          return done(null);
+        }
+        const url = BASES[i++] + name, im = new Image(); im.decoding = 'async';
+        im.onload = () => { log.push(url + '  OK'); done(im); };
+        im.onerror = () => { log.push(url + '  introuvable'); next(); };
+        im.src = url;
+      };
+      next();
+    });
+    const topoEngine = Topo($('#topo'), { bump: true });
     setTimeout(() => r.classList.add('go'), 6500);   // filet de sécurité : le texte s'affiche toujours
 
-    imgs.then(([head, helm]) => {
+    Promise.all([loadOne('oscar-portrait.jpeg'), loadOne('helmet-redbull.webp')]).then(([head, helm]) => {
+      if (/[?&]debug/.test(location.search)) {
+        const pre = d.createElement('pre');
+        pre.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:9999;margin:0;max-width:92vw;padding:12px 14px;border-radius:8px;background:rgba(0,0,0,.88);color:#8dffb0;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap';
+        pre.textContent = 'ODS debug — images\n' + Object.entries(tried).map(([n, l]) => n + '\n  ' + l.join('\n  ')).join('\n');
+        d.body.append(pre);
+      }
+      if (!head) hero.classList.add('nostage');       // pas de portrait : on garde le texte et les lignes animées
       const st = Stage(head, helm, topoEngine);
-      return lightsDone.then(() => { r.classList.add('go'); st.startIntro(); });
-    }).catch(() => { hero.classList.add('nostage'); lightsDone.then(() => r.classList.add('go')); });
+      d.dispatchEvent(new CustomEvent('ods:images', { detail: { head, helm } }));
+      return lightsDone.then(() => { r.classList.add('go'); if (head || helm) st.startIntro(); });
+    });
+
+    /* bloc contact : lignes topographiques + casque qui flotte (quand l'image est disponible) */
+    const cvTopo2 = $('#topo2');
+    if (cvTopo2 && cw) {
+      const t2 = Topo(cvTopo2, { seed: 7.3 });
+      const fit = () => { const b = cw.getBoundingClientRect(); t2.size(Math.round(b.width), Math.round(b.height), Math.min(devicePixelRatio || 1, 1.25)); t2.draw(0); };
+      new ResizeObserver(fit).observe(cw); fit();
+    }
+    d.addEventListener('ods:images', e => {
+      const { head, helm } = e.detail;
+      if (!head || !helm) { const btn = $('#helmetBtn'); if (btn) btn.hidden = true; }
+      if (helm && fh) { $('img', fh).src = helm.src; fh.hidden = false; onScroll(); }
+    });
   })();
   </script>
 </body>
